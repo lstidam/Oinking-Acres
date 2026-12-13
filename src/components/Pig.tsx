@@ -7,6 +7,6 @@ const pigs = {
   pink: { width: 585, height: 477 },
 } as const;
 
-export function Pig({ kind, className }: { kind: keyof typeof pigs; className?: string }) {
-  return <img src={asset(`/images/brand/pig-${kind}.webp`)} {...pigs[kind]} alt="" className={className} loading="lazy" />;
+export function Pig({ kind, className, loading = 'lazy' }: { kind: keyof typeof pigs; className?: string; loading?: 'lazy' | 'eager' }) {
+  return <img src={asset(`/images/brand/pig-${kind}.webp`)} {...pigs[kind]} alt="" className={className} loading={loading} />;
 }

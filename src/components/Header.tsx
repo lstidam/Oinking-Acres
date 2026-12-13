@@ -4,6 +4,7 @@
 // Uses the W3C "disclosure navigation" pattern, so Tab and Enter/Space work as usual,
 // and Escape closes whatever is open and returns focus to its button.
 import Link from 'next/link';
+import { Pig } from '@/components/Pig';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { isMenu, nav } from '@/data/nav';
@@ -62,8 +63,11 @@ export function Header() {
   return (
     <header className="relative z-10 border-b border-rule bg-white" ref={headerRef} onKeyDown={onKeyDown}>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 sm:gap-x-6">
-        <Link className="inline-block py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-rose hover:underline" href="/">
-          Oinking Acres <span className="block text-[0.8rem] font-medium text-ink-soft sm:text-[0.85rem]">Farm Rescue &amp; Sanctuary</span>
+        <Link className="flex items-center gap-2 py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-rose hover:underline sm:gap-3" href="/">
+          <Pig kind="pink" loading="eager" className="w-11 flex-none max-[22.5em]:hidden sm:w-14" /* hidden on the narrowest phones so the Menu button stays on the first row */ />
+          <span>
+            Oinking Acres <span className="block text-[0.8rem] font-medium text-ink-soft sm:text-[0.85rem]">Farm Rescue &amp; Sanctuary</span>
+          </span>
         </Link>
         <button
           className="peer hidden min-h-11 cursor-pointer rounded border-2 border-ink bg-white px-3 py-2 font-sans text-base sm:px-[1.1rem] leading-[1.3] font-semibold text-ink js:max-nav:block"
