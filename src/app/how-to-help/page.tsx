@@ -73,7 +73,7 @@ export default function HowToHelpPage() {
                 <li>You must be 18 or older.</li>
                 <li>We ask for four shifts a month.</li>
               </ul>
-              <p><a href="https://oinkingacres.org/s/Oinking-Acres-Volunteer-Requirements.docx">Read the volunteer guidelines and FAQ (Word document)</a></p>
+              <p><a className="action-link" href="https://oinkingacres.org/s/Oinking-Acres-Volunteer-Requirements.docx">Read the volunteer guidelines and FAQ (Word document)</a></p>
               <a className="button" href="https://form.jotform.com/80356639266162">Apply to volunteer</a>
             </div>
             <SqsImage path="42d7b869-9a49-437a-afaf-5bc200d138a4/IMG_8196.jpg" sizes="(min-width: 52em) 33rem, 100vw" width={1125} height={1680} alt="A small white pig sitting on wood chips in a barn" />

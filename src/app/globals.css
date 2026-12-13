@@ -131,6 +131,38 @@
   }
 }
 
+/* A link that stands alone as an action, not inside a sentence. The chevron is drawn
+   with borders so screen readers announce only the link text. */
+@utility action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.5rem; /* 24px target, WCAG 2.5.8 */
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  &::after {
+    content: '';
+    flex: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    rotate: 45deg;
+  }
+  @media (hover: hover) {
+    &:hover { text-decoration: underline; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after { transition: translate 0.16s var(--ease-out); }
+    @media (hover: hover) {
+      &:hover::after { translate: 0.2rem 0; }
+    }
+  }
+}
+
 @utility button-row {
   display: flex;
   flex-wrap: wrap;

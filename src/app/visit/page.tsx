@@ -22,7 +22,7 @@ export default function VisitPage() {
               <p>The farm is closed for the season. You can visit only during <Link href="/special-events/">special events</Link>.</p>
               <p>Upcoming dates:</p>
               <UpcomingDatesList />
-              <p><Link href="/special-events/">See event details and times</Link></p>
+              <p><Link className="action-link" href="/special-events/">See event details and times</Link></p>
               <h2>Tickets</h2>
               <dl className="facts">
                 <dt>In advance</dt><dd>$10 per person, all ages</dd>

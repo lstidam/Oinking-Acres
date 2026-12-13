@@ -43,13 +43,13 @@ export default function WhatWeDoPage() {
               <SqsImage path="c1249630-7edf-4777-9cfd-d8ff791dc767/9.png" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1587} height={2245} alt="Barn sign titled Meet Ripley, showing a woman sitting between two large pigs" />
               <h3>Ripley’s sign</h3>
               <p>Ripley jumped from a truck in 2024 and was picked up beside I-70 near Terre Haute. She recovered from a skull fracture.</p>
-              <p><a href="https://oinkingacres.org/store/sponsor-ripleys-sign">Sponsor Ripley’s sign, $50</a></p>
+              <p><a className="action-link" href="https://oinkingacres.org/store/sponsor-ripleys-sign">Sponsor Ripley’s sign, $50</a></p>
             </li>
             <li>
               <SqsImage path="0629a73c-c70d-4fa7-ac59-6964252ef577/17.png" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1587} height={2245} alt="Barn sign titled Meet Elwyn, showing a woman crouching beside a young pig" />
               <h3>Elwyn’s sign</h3>
               <p>Elwyn, the runt of his litter, was three days old when he was surrendered to us after being used for a school show and tell.</p>
-              <p><a href="https://oinkingacres.org/store/sponsor-ripleys-sign-dx7d2">Sponsor Elwyn’s sign, $50</a></p>
+              <p><a className="action-link" href="https://oinkingacres.org/store/sponsor-ripleys-sign-dx7d2">Sponsor Elwyn’s sign, $50</a></p>
             </li>
             <li>
               <SqsImage path="d3dee8bb-eef7-4c2d-9988-2463c22310b2/6.png" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1587} height={2245} alt="Barn sign titled Meet Rebel, showing a woman kneeling beside a very large pig lying in straw" />
