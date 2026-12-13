@@ -1,0 +1,127 @@
+'use client';
+
+// Navigation bar: click-to-open submenus and a small-screen Menu button.
+// Uses the W3C "disclosure navigation" pattern, so Tab and Enter/Space work as usual,
+// and Escape closes whatever is open and returns focus to its button.
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { isMenu, nav } from '@/data/nav';
+import { site } from '@/data/site';
+
+// Top-level nav entry; .nav-link is also the hook the outside-click handler looks for
+const navLink =
+  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 border-b-3 border-transparent bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline hover:border-teal hover:text-teal motion-safe:transition-colors motion-safe:duration-150 [&[aria-current]]:border-teal [&[aria-current]]:text-teal forced-colors:[&[aria-current]]:underline md:max-[66em]:px-2 max-md:w-full max-md:justify-between max-md:border-b max-md:border-rule max-md:px-2';
+
+export function Header() {
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
+
+  // Normalize so "/visit" and "/visit/" both match
+  const current = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const isCurrent = (href: string) => href === current;
+
+  // Close everything after navigating to another page
+  const [shownPath, setShownPath] = useState(pathname);
+  if (pathname !== shownPath) {
+    setShownPath(pathname);
+    setMenuOpen(false);
+    setOpenSubmenu(null);
+  }
+
+  // Close an open submenu when focus or a click moves elsewhere
+  useEffect(() => {
+    const closeIfOutside = (event: Event) => {
+      const item = (event.target as Element | null)?.closest?.('.nav-item');
+      const button = item?.querySelector('button.nav-link');
+      const keep = button?.getAttribute('aria-controls') ?? null;
+      setOpenSubmenu((open) => (open === keep ? open : null));
+    };
+    document.addEventListener('focusin', closeIfOutside);
+    document.addEventListener('click', closeIfOutside);
+    return () => {
+      document.removeEventListener('focusin', closeIfOutside);
+      document.removeEventListener('click', closeIfOutside);
+    };
+  }, []);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Escape') return;
+    if (openSubmenu) {
+      headerRef.current?.querySelector<HTMLButtonElement>(`[aria-controls="${openSubmenu}"]`)?.focus();
+      setOpenSubmenu(null);
+    } else if (menuOpen) {
+      setMenuOpen(false);
+      menuToggleRef.current?.focus();
+    }
+  };
+
+  return (
+    <header className="relative z-10 border-b border-rule bg-white" ref={headerRef} onKeyDown={onKeyDown}>
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3">
+        <Link className="inline-block py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-teal hover:underline" href="/">
+          Oinking Acres <span className="block text-[0.85rem] font-medium text-ink-soft">Farm Rescue &amp; Sanctuary</span>
+        </Link>
+        <button
+          className="peer hidden min-h-11 cursor-pointer rounded border-2 border-ink bg-white px-[1.1rem] py-2 font-sans text-base leading-[1.3] font-semibold text-ink js:max-md:block"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          ref={menuToggleRef}
+          onClick={() => {
+            setMenuOpen((open) => !open);
+            setOpenSubmenu(null);
+          }}
+        >
+          Menu
+        </button>
+        <nav className="max-md:w-full md:max-[66em]:-ml-2 js:max-md:peer-aria-[expanded=false]:hidden" id="site-nav" aria-label="Main">
+          <ul className="m-0 flex list-none flex-wrap items-center gap-[0.15rem] p-0 *:mt-0 md:max-[66em]:gap-0 max-md:block max-md:py-2">
+            {nav.map((entry) =>
+              isMenu(entry) ? (
+                <li className="nav-item relative" key={entry.id}>
+                  <button
+                    className={`peer ${navLink} after:-mt-1 after:size-2 after:rotate-45 after:border-r-2 after:border-b-2 after:border-current after:content-[''] aria-expanded:after:mt-1 aria-expanded:after:rotate-[225deg]`}
+                    type="button"
+                    aria-expanded={openSubmenu === entry.id}
+                    aria-controls={entry.id}
+                    aria-current={entry.items.some((item) => isCurrent(item.href)) ? 'true' : undefined}
+                    onClick={() => setOpenSubmenu((open) => (open === entry.id ? null : entry.id))}
+                  >
+                    {entry.label}
+                  </button>
+                  <ul className="m-0 list-none p-0 *:mt-0 max-md:pl-3 js:hidden js:peer-aria-expanded:block js:md:absolute js:md:top-[calc(100%+0.25rem)] js:md:left-0 js:md:w-68 js:md:rounded js:md:border js:md:border-line js:md:bg-white js:md:py-[0.4rem] js:md:shadow-[0_8px_24px_rgb(0_0_0/0.16)]" id={entry.id}>
+                    {entry.items.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          className="block min-h-11 px-4 py-[0.6rem] font-sans text-base leading-[1.45] font-medium text-ink no-underline hover:bg-tint hover:text-teal-deep hover:underline focus-visible:relative motion-safe:transition-colors motion-safe:duration-150 aria-[current=page]:font-bold aria-[current=page]:text-teal aria-[current=page]:not-focus-visible:shadow-[inset_4px_0_0_var(--color-teal)] forced-colors:aria-[current=page]:underline"
+                          href={item.href}
+                          aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li className="nav-item relative" key={entry.href}>
+                  <Link className={navLink} href={entry.href} aria-current={isCurrent(entry.href) ? 'page' : undefined}>
+                    {entry.label}
+                  </Link>
+                </li>
+              ),
+            )}
+            <li className="ml-2 max-md:mt-5 max-md:mb-2 max-md:ml-0">
+              <a className="button md:max-[66em]:px-[1.1rem]" href={site.donateUrl}>
+                Donate
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
