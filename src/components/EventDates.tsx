@@ -2,30 +2,32 @@
 
 // Keeps event lists honest as dates pass. An event whose last day is before today
 // is taken out of the upcoming lists; on the Special Events page it moves to
-// "Past events" with its ticket link removed. The server-rendered HTML lists every
-// event, so without JavaScript the pages still show every event with its full dates.
+// "Past events" with its ticket link removed. The static HTML is sorted as of the build
+// date (rebuilt daily), so it is right without JavaScript; in the browser the visitor's
+// own date takes over.
 import Link from 'next/link';
 import { Fragment, useSyncExternalStore, type ReactNode } from 'react';
-import { SqsImage } from '@/components/SqsImage';
-import { events, type SiteEvent } from '@/data/events';
+import { Photo } from '@/components/Photo';
+import { earlierEvents, events, type SiteEvent } from '@/data/events';
 import { site } from '@/data/site';
 
-/** Today as YYYY-MM-DD in the visitor's time zone; null until mounted in the browser. */
+/** Today as YYYY-MM-DD: the visitor's date in the browser, the build date in the static HTML. */
 const noSubscribe = () => () => {};
+const buildDate = process.env.BUILD_DATE as string;
 function useToday() {
-  return useSyncExternalStore(noSubscribe, () => new Date().toLocaleDateString('en-CA'), () => null);
+  return useSyncExternalStore(noSubscribe, () => new Date().toLocaleDateString('en-CA'), () => buildDate);
 }
 
-const isPast = (event: SiteEvent, today: string | null) => today !== null && event.ends < today;
+const isPast = (event: SiteEvent, today: string) => event.ends < today;
 
-function EventArticle({ event, today }: { event: SiteEvent; today: string | null }) {
+function EventArticle({ event, today }: { event: SiteEvent; today: string }) {
   const ended = isPast(event, today);
   return (
     <article className="event">
-      {event.poster ? <SqsImage {...event.poster} sizes="20rem" /> : <div></div>}
+      {event.poster ? <Photo {...event.poster} sizes="20rem" /> : <div></div>}
       <div>
-        <h3 className={ended ? 'event-ended' : undefined}>{event.title}</h3>
-        {event.ends === today && <p className="-mt-[0.2rem] mb-[0.9rem] inline-block rounded-2xl bg-teal-deep px-[0.7rem] py-[0.2rem] font-sans text-[0.95rem] font-semibold text-white">Last day: today</p>}
+        <h3>{event.title}</h3>
+        {event.ends === today && <p className="-mt-[0.2rem] mb-[0.9rem] inline-block rounded-2xl bg-rose-deep px-[0.7rem] py-[0.2rem] font-sans text-[0.95rem] font-semibold text-white">Last day: today</p>}
         <dl className="facts">
           {event.facts.map(([label, value]) => (
             <Fragment key={label}>
@@ -50,7 +52,7 @@ function EventArticle({ event, today }: { event: SiteEvent; today: string | null
 }
 
 /** Special Events page: upcoming section, then past section with earlier events below. */
-export function EventSchedule({ lede, earlierPast }: { lede: ReactNode; earlierPast: ReactNode }) {
+export function EventSchedule({ lede }: { lede: ReactNode }) {
   const today = useToday();
   const upcoming = events.filter((e) => !isPast(e, today));
   const past = events.filter((e) => isPast(e, today));
@@ -64,7 +66,7 @@ export function EventSchedule({ lede, earlierPast }: { lede: ReactNode; earlierP
           {upcoming.map((event) => (
             <EventArticle key={event.title} event={event} today={today} />
           ))}
-          <p className="no-upcoming" hidden={upcoming.length > 0}>
+          <p hidden={upcoming.length > 0}>
             No upcoming events are listed right now. New dates are posted on the{' '}
             <a href={site.officialEventsUrl}>official events calendar</a>.
           </p>
@@ -80,7 +82,13 @@ export function EventSchedule({ lede, earlierPast }: { lede: ReactNode; earlierP
               <EventArticle key={event.title} event={event} today={today} />
             ))}
           </div>
-          {earlierPast}
+          <ul>
+            {earlierEvents.map((e) => (
+              <li key={e.title}>
+                <strong>{e.dates}:</strong> {e.title}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

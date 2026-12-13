@@ -1,22 +1,15 @@
-import type { Metadata } from 'next';
-import { SqsImage } from '@/components/SqsImage';
+import { PageBanner } from '@/components/PageBanner';
+import { SIZES, Photo, type PhotoSource } from '@/components/Photo';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
-  title: 'Sponsor a Turkey',
-  description: 'Sponsor a rescued turkey at Oinking Acres for $25.',
-};
+const banner: PhotoSource = { path: '1692407941989-6OI9HNG0ZRY0DMOM6B37', width: 2500, height: 2500, alt: 'A cream-colored cow resting in tall grass under a blue sky' };
+
+export const metadata = pageMetadata({ title: 'Sponsor a Turkey', description: 'Sponsor a rescued turkey at Oinking Acres for $25.', image: banner });
 
 export default function SponsorATurkeyPage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1692407941989-6OI9HNG0ZRY0DMOM6B37/image-asset.jpeg" sizes="100vw" width={2500} height={2500} alt="A cream-colored cow resting in tall grass under a blue sky" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Sponsor a Turkey</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Sponsor a Turkey" image={banner} />
       <section className="section">
         <div className="wrap">
           <div className="split split-wide">
@@ -34,7 +27,7 @@ export default function SponsorATurkeyPage() {
               </ul>
               <a className="button" href="https://oinkingacres.org/sponsor-a-turkey">Sponsor a turkey on the official site</a>
             </div>
-            <SqsImage path="1699285742364-HYRHU5P2798ROL7A96W9/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={1667} height={2500} alt="A turkey with a red head and fanned white-tipped tail feathers" />
+            <Photo path="1699285742364-HYRHU5P2798ROL7A96W9" sizes={SIZES.half} width={1667} height={2500} alt="A turkey with a red head and fanned white-tipped tail feathers" />
           </div>
         </div>
       </section>

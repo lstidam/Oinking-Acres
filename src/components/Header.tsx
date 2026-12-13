@@ -11,7 +11,7 @@ import { site } from '@/data/site';
 
 // Top-level nav entry; .nav-link is also the hook the outside-click handler looks for
 const navLink =
-  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 border-b-3 border-transparent bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline hover:border-teal hover:text-teal motion-safe:transition-colors motion-safe:duration-150 [&[aria-current]]:border-teal [&[aria-current]]:text-teal forced-colors:[&[aria-current]]:underline md:max-[66em]:px-2 max-md:w-full max-md:justify-between max-md:border-b max-md:border-rule max-md:px-2';
+  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 border-b-3 border-transparent bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline hover:border-rose hover:text-rose motion-safe:transition-colors motion-safe:duration-150 [&[aria-current]]:border-rose [&[aria-current]]:text-rose forced-colors:[&[aria-current]]:underline nav:max-[66em]:px-2 max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2';
 
 export function Header() {
   const pathname = usePathname();
@@ -61,12 +61,12 @@ export function Header() {
 
   return (
     <header className="relative z-10 border-b border-rule bg-white" ref={headerRef} onKeyDown={onKeyDown}>
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3">
-        <Link className="inline-block py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-teal hover:underline" href="/">
-          Oinking Acres <span className="block text-[0.85rem] font-medium text-ink-soft">Farm Rescue &amp; Sanctuary</span>
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 sm:gap-x-6">
+        <Link className="inline-block py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-rose hover:underline" href="/">
+          Oinking Acres <span className="block text-[0.8rem] font-medium text-ink-soft sm:text-[0.85rem]">Farm Rescue &amp; Sanctuary</span>
         </Link>
         <button
-          className="peer hidden min-h-11 cursor-pointer rounded border-2 border-ink bg-white px-[1.1rem] py-2 font-sans text-base leading-[1.3] font-semibold text-ink js:max-md:block"
+          className="peer hidden min-h-11 cursor-pointer rounded border-2 border-ink bg-white px-3 py-2 font-sans text-base sm:px-[1.1rem] leading-[1.3] font-semibold text-ink js:max-nav:block"
           type="button"
           aria-expanded={menuOpen}
           aria-controls="site-nav"
@@ -78,8 +78,17 @@ export function Header() {
         >
           Menu
         </button>
-        <nav className="max-md:w-full md:max-[66em]:-ml-2 js:max-md:peer-aria-[expanded=false]:hidden" id="site-nav" aria-label="Main">
-          <ul className="m-0 flex list-none flex-wrap items-center gap-[0.15rem] p-0 *:mt-0 md:max-[66em]:gap-0 max-md:block max-md:py-2">
+        <nav
+          className="max-nav:w-full nav:max-[66em]:-ml-2 js:max-nav:peer-aria-[expanded=false]:hidden"
+          id="site-nav"
+          aria-label="Main"
+          // Choosing a link closes everything right away, even for the current page or a slow page load
+          onClick={(event) => {
+            if (!(event.target as Element).closest('a')) return;
+            setOpenSubmenu(null);
+            setMenuOpen(false);
+          }}>
+          <ul className="m-0 flex list-none flex-wrap items-center gap-[0.15rem] p-0 *:mt-0 nav:max-[66em]:gap-0 max-nav:block max-nav:py-2">
             {nav.map((entry) =>
               isMenu(entry) ? (
                 <li className="nav-item relative" key={entry.id}>
@@ -93,11 +102,11 @@ export function Header() {
                   >
                     {entry.label}
                   </button>
-                  <ul className="m-0 list-none p-0 *:mt-0 max-md:pl-3 js:hidden js:peer-aria-expanded:block js:md:absolute js:md:top-[calc(100%+0.25rem)] js:md:left-0 js:md:w-68 js:md:rounded js:md:border js:md:border-line js:md:bg-white js:md:py-[0.4rem] js:md:shadow-[0_8px_24px_rgb(0_0_0/0.16)]" id={entry.id}>
+                  <ul className="m-0 list-none p-0 *:mt-0 max-nav:pl-3 js:hidden js:peer-aria-expanded:block js:nav:absolute js:nav:top-[calc(100%+0.25rem)] js:nav:left-0 js:nav:w-68 js:nav:rounded js:nav:border js:nav:border-line js:nav:bg-white js:nav:py-[0.4rem] js:nav:shadow-[0_8px_24px_rgb(0_0_0/0.16)]" id={entry.id}>
                     {entry.items.map((item) => (
                       <li key={item.href}>
                         <Link
-                          className="block min-h-11 px-4 py-[0.6rem] font-sans text-base leading-[1.45] font-medium text-ink no-underline hover:bg-tint hover:text-teal-deep hover:underline focus-visible:relative motion-safe:transition-colors motion-safe:duration-150 aria-[current=page]:font-bold aria-[current=page]:text-teal aria-[current=page]:not-focus-visible:shadow-[inset_4px_0_0_var(--color-teal)] forced-colors:aria-[current=page]:underline"
+                          className="block min-h-11 px-4 py-[0.6rem] font-sans text-base leading-[1.45] font-medium text-ink no-underline hover:bg-blush-tint hover:text-rose-deep hover:underline focus-visible:relative motion-safe:transition-colors motion-safe:duration-150 aria-[current=page]:font-bold aria-[current=page]:text-rose aria-[current=page]:not-focus-visible:shadow-[inset_4px_0_0_var(--color-rose)] forced-colors:aria-[current=page]:underline"
                           href={item.href}
                           aria-current={isCurrent(item.href) ? 'page' : undefined}>
                           {item.label}
@@ -114,8 +123,8 @@ export function Header() {
                 </li>
               ),
             )}
-            <li className="ml-2 max-md:mt-5 max-md:mb-2 max-md:ml-0">
-              <a className="button md:max-[66em]:px-[1.1rem]" href={site.donateUrl}>
+            <li className="ml-2 max-nav:mt-5 max-nav:mb-2 max-nav:ml-0">
+              <a className="button nav:max-[66em]:px-[1.1rem]" href={site.donateUrl}>
                 Donate
               </a>
             </li>

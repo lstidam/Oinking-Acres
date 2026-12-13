@@ -16,6 +16,21 @@ test('submenu opens with the keyboard and Escape returns focus', async ({ page }
   await expect(visit).toBeFocused();
 });
 
+test('clicking a submenu link closes the submenu, even for the current page', async ({ page }) => {
+  await page.goto('/visit/');
+  const visit = page.getByRole('button', { name: 'Visit' });
+  const submenu = page.locator('#menu-visit');
+
+  await visit.click();
+  await submenu.getByRole('link', { name: 'Plan Your Visit' }).click();
+  await expect(submenu).toBeHidden();
+
+  await visit.click();
+  await submenu.getByRole('link', { name: 'Special Events' }).click();
+  await expect(submenu).toBeHidden();
+  await expect(page).toHaveURL(/\/special-events\/$/);
+});
+
 test('current page is marked in the nav', async ({ page }) => {
   await page.goto('/visit/');
   await expect(page.locator('#menu-visit a[aria-current="page"]')).toHaveCount(1);
