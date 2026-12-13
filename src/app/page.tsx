@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PageBanner } from '@/components/PageBanner';
 import { PigCard } from '@/components/PigCard';
+import { NextSection } from '@/components/NextSection';
 import { SeasonNotice } from '@/components/SeasonNotice';
 import { SIZES, Photo, type PhotoSource } from '@/components/Photo';
 import { site } from '@/data/site';
@@ -13,15 +14,16 @@ export const metadata = pageMetadata({ description: 'A nonprofit farm animal res
 export default function HomePage() {
   return (
     <>
-      <PageBanner home title="Rescue. Educate. Advocate." image={banner}>
+      <PageBanner home title="Rescue. Educate. Advocate." image={banner} className={site.closedForSeason ? undefined : 'bevel-bottom-on-scroll'}>
         <p>Lifetime sanctuary for farm animals in Brownsburg, Indiana.</p>
         <div className="button-row"><a className="button" href={site.donateUrl}>Donate today</a></div>
       </PageBanner>
+      <NextSection sections={[{ id: 'welcome', label: 'Welcome' }, { id: 'about', label: 'About the farm' }, { id: 'take-action', label: 'Take action' }]} />
       {site.closedForSeason && (
-        <div className="-mt-(--radius-card) bg-moss pt-(--radius-card) font-sans text-[0.95rem] font-medium text-white [&_a]:text-pig [&_p]:m-0 [&_p]:py-[0.65rem]" /* tucks under the hero so its bevelled corners sit on the band */><div className="wrap"><p><SeasonNotice /></p></div></div>
+        <div className="bevel-bottom-on-scroll bg-moss font-sans text-[0.95rem] font-medium text-white [&_a]:text-pig [&_p]:m-0 [&_p]:py-[0.65rem]"><div className="wrap"><p><SeasonNotice /></p></div></div>
       )}
 
-      <section className="section">
+      <section className="section section-screen" id="welcome">
         <div className="wrap">
           <div className="prose">
             <h2>Welcome to Oinking Acres</h2>
@@ -35,7 +37,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-screen" id="about">
         <div className="wrap">
           <div className="split">
             <Photo path="1692408004252-2CKSQO5U69OM9PZWE8N7" sizes={SIZES.half} width={2500} height={1875} alt="A brown donkey with tall ears standing beside a hedge" />
@@ -48,7 +50,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-screen" id="take-action">
         <div className="wrap">
           <div className="split split-match">
             <PigCard title="Take action">

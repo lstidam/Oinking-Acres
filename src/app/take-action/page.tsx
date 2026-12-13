@@ -24,7 +24,7 @@ export default function TakeActionPage() {
                 <h3>Patreon</h3>
                 <p>Give every month and get the inside scoop on the farm.</p>
               </div>
-              <a className="button" href={site.patreonUrl}>Become a patron</a>
+              <a className="button" href={site.social.patreon.href}>Become a patron</a>
             </li>
             <li>
               <div>

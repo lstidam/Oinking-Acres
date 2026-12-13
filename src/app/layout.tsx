@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${garamond.variable} ${montserrat.variable}`} suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={`${garamond.variable} ${montserrat.variable}`} suppressHydrationWarning>
       <head>
         {/* Runs before paint so no-JS styles never flash for JS users */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />

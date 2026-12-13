@@ -29,7 +29,7 @@ export default function HowToHelpPage() {
                 <h3>Monthly on Patreon</h3>
                 <p>Steady support for the animals, with inside news from the farm for you.</p>
               </div>
-              <a className="button" href={site.patreonUrl}>Join on Patreon</a>
+              <a className="button" href={site.social.patreon.href}>Join on Patreon</a>
             </li>
             <li>
               <div>

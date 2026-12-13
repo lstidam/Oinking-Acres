@@ -41,6 +41,8 @@
   html { -webkit-text-size-adjust: 100%; }
   /* The header is sticky on wide screens: keep focused and jumped-to content out from under it (WCAG 2.4.11) */
   @media (min-width: 72em) { html { scroll-padding-top: 6.5rem; } }
+  /* In-page jumps glide; Next keeps page-to-page navigation instant (data-scroll-behavior on <html>) */
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
   body {
     color: var(--color-ink);
@@ -192,6 +194,39 @@
   color: var(--color-berry);
 }
 
+/* A section that fills the screen below the header, content centered vertically (home page) */
+@utility section-screen {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - 5.25rem);
+}
+
+/* Floating round arrow that jumps to the next home section; flips up at the end (Back to top) */
+@utility next-section {
+  position: fixed;
+  right: clamp(1.25rem, 2.5vw, 3rem);
+  bottom: clamp(1.25rem, 2.5vw, 2rem);
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid transparent; /* shows as an outline in forced-colors mode */
+  border-radius: var(--radius-pill);
+  background: var(--color-green);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgb(43 29 26 / 0.45);
+  cursor: pointer;
+  & svg { width: 1.35rem; height: 1.35rem; }
+  &[data-end] svg { transform: rotate(180deg); }
+  @media (hover: hover) { &:hover { background: var(--color-moss); } }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.15s, transform 0.16s var(--ease-out);
+    & svg { transition: transform 0.25s var(--ease-out); }
+    &:active { transform: scale(0.94); }
+  }
+}
+
 @utility button-row {
   display: flex;
   flex-wrap: wrap;
@@ -200,9 +235,20 @@
 }
 
 /* ---------- Photo banner with page title ---------- */
-@keyframes hero-bevel {
+/* Bottom corners bevel in as the page scrolls (static bevel where unsupported or with reduced motion) */
+@keyframes bevel-bottom {
   from { clip-path: inset(0); }
   to { clip-path: inset(0 round 0 0 var(--radius-card) var(--radius-card)); }
+}
+@utility bevel-bottom-on-scroll {
+  clip-path: inset(0 round 0 0 var(--radius-card) var(--radius-card));
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: bevel-bottom linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 40svh;
+    }
+  }
 }
 
 /* Two inward curves hanging under the header: whatever is below (the hero, or content scrolling under the
@@ -227,13 +273,8 @@
   & p { max-width: 36rem; margin: 0.6rem 0 0; font-size: 1.35rem; line-height: 1.45; }
   /* Home hero fills the first screen below the header, within sane bounds on very short or tall screens.
      An even Pig Pink frost over the whole photo replaces the dark wash; alpha and blur keep Barn Ink text above 4.5:1 (measured) */
-  &.banner-home { z-index: 1; min-height: clamp(28rem, 100svh - 8rem, 60rem); clip-path: inset(0 round 0 0 var(--radius-card) var(--radius-card)); }
-  /* Top corners come from the header (bevel-below); the bottom ones bevel in as you scroll (static where unsupported or with reduced motion) */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      &.banner-home { animation: hero-bevel linear both; animation-timeline: scroll(root); animation-range: 0 40svh; }
-    }
-  }
+  /* Top corners come from the header (bevel-below); the bottom of the hero block bevels on scroll (bevel-bottom-on-scroll) */
+  &.banner-home { min-height: clamp(28rem, 100svh - 8rem, 60rem); }
   &.banner-home::after { background: rgb(247 198 207 / var(--frost, 0.7)); }
   @media (prefers-reduced-transparency: reduce) { &.banner-home::after { --frost: 0.9; } }
   &.banner-home .banner-text { color: var(--color-ink); & a:not(.button) { color: inherit; } } /* link colours are not checked against the frosted photo; ink is */

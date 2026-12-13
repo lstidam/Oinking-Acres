@@ -16,6 +16,13 @@ const paths: Record<keyof typeof site.social, React.ReactNode> = {
       <path d="m10 15 5-3-5-3z" />
     </>
   ),
+  // Patreon's mark (a circle beside a bar), drawn to match the Lucide outlines
+  patreon: (
+    <>
+      <circle cx="14.5" cy="9.5" r="6.5" />
+      <path d="M4 3v18" />
+    </>
+  ),
 };
 
 /** Decorative network icon: always pair it with visible text, screen readers skip it. */
