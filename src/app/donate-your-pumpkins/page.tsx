@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/PageBanner';
 import { SqsImage } from '@/components/SqsImage';
 
 export const metadata: Metadata = {
@@ -9,14 +10,7 @@ export const metadata: Metadata = {
 export default function DonateYourPumpkinsPage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1699291732812-CEAO19NW5PS0CBK90ALI/image-asset.jpeg" sizes="100vw" width={1875} height={2500} alt="A pile of orange, striped and green pumpkins and gourds" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Donate Your Pumpkins</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Donate Your Pumpkins" image={{ path: '1699291732812-CEAO19NW5PS0CBK90ALI/image-asset.jpeg', width: 1875, height: 2500, alt: 'A pile of orange, striped and green pumpkins and gourds' }} />
       <section className="section">
         <div className="wrap">
           <div className="split split-wide">

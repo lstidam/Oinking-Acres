@@ -5,12 +5,16 @@
 const CDN = 'https://images.squarespace-cdn.com/content/v1/5bce2ea6ca525b74dd92bc37/';
 const WIDTHS = [500, 750, 1000, 1500];
 
-type Props = {
+/** A Squarespace CDN image: everything except how it is laid out on the page. */
+export type SqsSource = {
   /** Path after the account prefix, e.g. "1692407825233-REWQ…/image-asset.jpeg" */
   path: string;
   alt: string;
   width: number;
   height: number;
+};
+
+type Props = SqsSource & {
   sizes: string;
   /** The largest image above the fold: load it eagerly and first. */
   priority?: boolean;

@@ -6,6 +6,7 @@ export const site = {
   address: ['8420 North County Road 650 East', 'Brownsburg, IN 46112'],
   officialUrl: 'https://oinkingacres.org/',
   donateUrl: 'https://www.indianapolisgives.org/organization/Oinkingacres',
+  patreonUrl: 'https://www.patreon.com/oinkingacres',
   officialEventsUrl: 'https://oinkingacres.org/special-events',
   social: [
     { label: 'Instagram', href: 'https://www.instagram.com/oinkingacresfarm/' },

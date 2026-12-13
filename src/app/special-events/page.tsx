@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EventSchedule } from '@/components/EventDates';
-import { SqsImage } from '@/components/SqsImage';
+import { PageBanner } from '@/components/PageBanner';
 
 export const metadata: Metadata = {
   title: 'Special Events',
@@ -11,14 +11,7 @@ export const metadata: Metadata = {
 export default function SpecialEventsPage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1692407825233-REWQ824XQ4755816BR1V/image-asset.jpeg" sizes="100vw" width={2500} height={1876} alt="A woolly white sheep facing the camera with its flock behind it" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Special Events</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Special Events" image={{ path: '1692407825233-REWQ824XQ4755816BR1V/image-asset.jpeg', width: 2500, height: 1876, alt: 'A woolly white sheep facing the camera with its flock behind it' }} />
       <EventSchedule
         lede={
           <p className="lede">The farm is closed for the season. You can visit only during <Link href="/special-events/">special events</Link>. Upcoming events are listed soonest first. Past events are listed separately at the bottom of this page.</p>

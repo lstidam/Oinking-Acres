@@ -24,7 +24,7 @@ function EventArticle({ event, today }: { event: SiteEvent; today: string | null
     <article className="event">
       {event.poster ? <SqsImage {...event.poster} sizes="20rem" /> : <div></div>}
       <div>
-        <h3 className={ended ? 'event-ended' : undefined}>{event.title}</h3>
+        <h3>{event.title}</h3>
         {event.ends === today && <p className="-mt-[0.2rem] mb-[0.9rem] inline-block rounded-2xl bg-teal-deep px-[0.7rem] py-[0.2rem] font-sans text-[0.95rem] font-semibold text-white">Last day: today</p>}
         <dl className="facts">
           {event.facts.map(([label, value]) => (
@@ -64,7 +64,7 @@ export function EventSchedule({ lede, earlierPast }: { lede: ReactNode; earlierP
           {upcoming.map((event) => (
             <EventArticle key={event.title} event={event} today={today} />
           ))}
-          <p className="no-upcoming" hidden={upcoming.length > 0}>
+          <p hidden={upcoming.length > 0}>
             No upcoming events are listed right now. New dates are posted on the{' '}
             <a href={site.officialEventsUrl}>official events calendar</a>.
           </p>

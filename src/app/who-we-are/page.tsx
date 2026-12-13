@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/PageBanner';
 import { SqsImage } from '@/components/SqsImage';
+import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Team and Residents',
@@ -9,14 +11,7 @@ export const metadata: Metadata = {
 export default function WhoWeArePage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1611149430487-MM44QQAROCMG6A6N1U6P/7843.jpg" sizes="100vw" width={1125} height={765} alt="A fluffy white pig standing in the sun beside a barn" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Team and Residents</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Team and Residents" image={{ path: '1611149430487-MM44QQAROCMG6A6N1U6P/7843.jpg', width: 1125, height: 765, alt: 'A fluffy white pig standing in the sun beside a barn' }} />
       <section className="section">
         <div className="wrap">
           <h2>Our team</h2>
@@ -54,7 +49,7 @@ export default function WhoWeArePage() {
           <div className="prose">
             <h2>The pigs</h2>
             <p>Several of our pigs escaped slaughter, most by jumping from trucks at about three weeks old. We call them “the ones that got away.” A $25 monthly sponsorship through Patreon helps feed and care for them, and lets us say yes to the next one.</p>
-            <a className="button" href="https://www.patreon.com/oinkingacres">Sponsor a pig on Patreon</a>
+            <a className="button" href={site.patreonUrl}>Sponsor a pig on Patreon</a>
           </div>
           <ul className="cards">
             <li>
@@ -126,7 +121,7 @@ export default function WhoWeArePage() {
               <p>Call his name and Buster comes running across the pasture. He is closely bonded with Bessy.</p>
             </li>
           </ul>
-          <div className="button-row"><a className="button" href="https://www.patreon.com/oinkingacres">Sponsor a cow on Patreon</a></div>
+          <div className="button-row"><a className="button" href={site.patreonUrl}>Sponsor a cow on Patreon</a></div>
         </div>
       </section>
 

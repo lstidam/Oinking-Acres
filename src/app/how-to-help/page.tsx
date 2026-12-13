@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/PageBanner';
 import { SqsImage } from '@/components/SqsImage';
+import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'How to Help',
@@ -9,14 +11,7 @@ export const metadata: Metadata = {
 export default function HowToHelpPage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1568415059523-ICUVVKJLQ6P9X3WE9342/IMG_9754.jpg" sizes="100vw" width={1125} height={1200} alt="A muddy gray pig standing in a puddle beside a wooden fence" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>How to Help</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="How to Help" image={{ path: '1568415059523-ICUVVKJLQ6P9X3WE9342/IMG_9754.jpg', width: 1125, height: 1200, alt: 'A muddy gray pig standing in a puddle beside a wooden fence' }} />
       <section className="section">
         <div className="wrap">
           <h2>Give</h2>
@@ -27,14 +22,14 @@ export default function HowToHelpPage() {
                 <h3>One-time donation</h3>
                 <p>Give through Indianapolis Gives.</p>
               </div>
-              <a className="button" href="https://www.indianapolisgives.org/organization/Oinkingacres">Donate today</a>
+              <a className="button" href={site.donateUrl}>Donate today</a>
             </li>
             <li>
               <div>
                 <h3>Monthly on Patreon</h3>
                 <p>Steady support for the animals, with inside news from the farm for you.</p>
               </div>
-              <a className="button" href="https://www.patreon.com/oinkingacres">Join on Patreon</a>
+              <a className="button" href={site.patreonUrl}>Join on Patreon</a>
             </li>
             <li>
               <div>

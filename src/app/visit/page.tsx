@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { UpcomingDatesList } from '@/components/EventDates';
+import { PageBanner } from '@/components/PageBanner';
 import { SqsImage } from '@/components/SqsImage';
+import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Plan Your Visit',
@@ -11,14 +13,7 @@ export const metadata: Metadata = {
 export default function VisitPage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1596211070713-A7Y9S6QDGU616W3R9UO4/IMG_3843.jpg" sizes="100vw" width={1125} height={715} alt="A woman sitting on the ground surrounded by a group of pigs" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Plan Your Visit</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Plan Your Visit" image={{ path: '1596211070713-A7Y9S6QDGU616W3R9UO4/IMG_3843.jpg', width: 1125, height: 715, alt: 'A woman sitting on the ground surrounded by a group of pigs' }} />
       <section className="section">
         <div className="wrap">
           <div className="split split-wide split-top">
@@ -99,14 +94,14 @@ export default function VisitPage() {
                 <h3>Private tours</h3>
                 <p>One hour around the sanctuary for up to 6 people, for a $150 donation.</p>
               </div>
-              <a className="button" href="mailto:oinkingacres@gmail.com">Email about a private tour</a>
+              <a className="button" href={`mailto:${site.email}`}>Email about a private tour</a>
             </li>
             <li>
               <div>
                 <h3>Patio rental</h3>
                 <p>Host a birthday, shower, or other small gathering at the farm.</p>
               </div>
-              <a className="button" href="/the-patio/">See patio details</a>
+              <Link className="button" href="/the-patio/">See patio details</Link>
             </li>
           </ul>
           <p className="mt-6">We sometimes close for bad weather, rescues, or vet visits. Please check <Link href="/stay-connected/">our social media</Link> before you set out.</p>

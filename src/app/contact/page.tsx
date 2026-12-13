@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PageBanner } from '@/components/PageBanner';
 import { SqsImage } from '@/components/SqsImage';
+import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -10,20 +12,13 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1590897001926-KNRW1M4NDWARPIRYCDTI/IMG_1612.jpg" sizes="100vw" width={1125} height={792} alt="A black pig standing in long dry grass" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Contact</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Contact" image={{ path: '1590897001926-KNRW1M4NDWARPIRYCDTI/IMG_1612.jpg', width: 1125, height: 792, alt: 'A black pig standing in long dry grass' }} />
       <section className="section">
         <div className="wrap">
           <div className="split split-wide">
             <div>
               <h2>Get in touch</h2>
-              <p>Email is the best way to reach us: <a href="mailto:oinkingacres@gmail.com">oinkingacres@gmail.com</a></p>
+              <p>Email is the best way to reach us: <a href={`mailto:${site.email}`}>{site.email}</a></p>
               <address>Oinking Acres<br />8420 North County Road 650 East<br />Brownsburg, IN 46112</address>
               <p className="mt-[1.1em]"><Link href="/visit/">Check when you can visit</Link></p>
               <h2>Surrendering an animal</h2>

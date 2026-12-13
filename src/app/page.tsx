@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PageBanner } from '@/components/PageBanner';
 import { SqsImage } from '@/components/SqsImage';
+import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   description: 'A nonprofit farm animal rescue and lifetime sanctuary in Brownsburg, Indiana.',
@@ -9,16 +11,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <div className="banner banner-home">
-        <SqsImage path="1590896665938-1JA7LKPF0A9D0N72U8F9/IMG_1437.jpg" sizes="100vw" width={1125} height={838} alt="A gray pig looking at the camera from a field of orange wildflowers" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Rescue. Educate. Advocate.</h1>
-            <p>Lifetime sanctuary for farm animals in Brownsburg, Indiana.</p>
-            <div className="button-row"><a className="button" href="https://www.indianapolisgives.org/organization/Oinkingacres">Donate today</a></div>
-          </div>
-        </div>
-      </div>
+      <PageBanner home title="Rescue. Educate. Advocate." image={{ path: '1590896665938-1JA7LKPF0A9D0N72U8F9/IMG_1437.jpg', width: 1125, height: 838, alt: 'A gray pig looking at the camera from a field of orange wildflowers' }}>
+        <p>Lifetime sanctuary for farm animals in Brownsburg, Indiana.</p>
+        <div className="button-row"><a className="button" href={site.donateUrl}>Donate today</a></div>
+      </PageBanner>
       <div className="bg-teal-deep font-sans text-[0.95rem] font-medium text-white [&_a]:text-white [&_p]:m-0 [&_p]:py-[0.65rem]"><div className="wrap"><p>The farm is closed for the season. You can visit only during <Link href="/special-events/">special events</Link>.</p></div></div>
 
       <section className="section">
@@ -41,8 +37,8 @@ export default function HomePage() {
             <SqsImage path="1692408004252-2CKSQO5U69OM9PZWE8N7/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={2500} height={1875} alt="A brown donkey with tall ears standing beside a hedge" />
             <div>
               <h2>About the farm</h2>
-              <p>Read about our mission, how the farm grew, and what our rescue work has achieved since 2017.</p>
-              <a className="button" href="/what-we-do/">See what we do</a>
+        <p>Read about our mission, how the farm grew, and what our rescue work has achieved since 2017.</p>
+              <Link className="button" href="/what-we-do/">See what we do</Link>
             </div>
           </div>
         </div>
@@ -53,8 +49,8 @@ export default function HomePage() {
           <div className="split">
             <div>
               <h2>Take action</h2>
-              <p>We run entirely on donations. Give once, join monthly, or send something from our wish list.</p>
-              <a className="button" href="/take-action/">Find a way to give</a>
+        <p>We run entirely on donations. Give once, join monthly, or send something from our wish list.</p>
+              <Link className="button" href="/take-action/">Find a way to give</Link>
             </div>
             <SqsImage path="1692408096925-8WB8BCFA566ZU32JGPSO/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={2500} height={1667} alt="Two brown and white goats side by side, one with its nose in the air" />
           </div>

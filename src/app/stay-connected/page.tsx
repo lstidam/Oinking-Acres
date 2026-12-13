@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/PageBanner';
 import { SqsImage } from '@/components/SqsImage';
 
 export const metadata: Metadata = {
@@ -9,14 +10,7 @@ export const metadata: Metadata = {
 export default function StayConnectedPage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1544989103885-IRAEFWHYBLH1IVD1Z06D/IMG_2882.jpg" sizes="100vw" width={2500} height={1875} alt="A white piglet with black spots standing in straw" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Stay Connected</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Stay Connected" image={{ path: '1544989103885-IRAEFWHYBLH1IVD1Z06D/IMG_2882.jpg', width: 2500, height: 1875, alt: 'A white piglet with black spots standing in straw' }} />
       <section className="section">
         <div className="wrap">
           <div className="split">

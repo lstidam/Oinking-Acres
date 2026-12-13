@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { SqsImage } from '@/components/SqsImage';
+import Link from 'next/link';
+import { PageBanner } from '@/components/PageBanner';
+import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Take Action',
@@ -9,14 +11,7 @@ export const metadata: Metadata = {
 export default function TakeActionPage() {
   return (
     <>
-      <div className="banner">
-        <SqsImage path="1692725453302-Y874SMF06Q2QPI6Y6N6O/image-asset.jpeg" sizes="100vw" width={2500} height={1875} alt="A brown donkey with tall ears standing beside a hedge" priority />
-        <div className="banner-text">
-          <div className="wrap">
-            <h1>Take Action</h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner title="Take Action" image={{ path: '1692725453302-Y874SMF06Q2QPI6Y6N6O/image-asset.jpeg', width: 2500, height: 1875, alt: 'A brown donkey with tall ears standing beside a hedge' }} />
       <section className="section">
         <div className="wrap">
           <div className="prose">
@@ -29,7 +24,7 @@ export default function TakeActionPage() {
                 <h3>Patreon</h3>
                 <p>Give every month and get the inside scoop on the farm.</p>
               </div>
-              <a className="button" href="https://www.patreon.com/oinkingacres">Become a patron</a>
+              <a className="button" href={site.patreonUrl}>Become a patron</a>
             </li>
             <li>
               <div>
@@ -57,7 +52,7 @@ export default function TakeActionPage() {
                 <h3>Merch</h3>
                 <p>Shirts, mugs, calendars, and more.</p>
               </div>
-              <a className="button" href="/merch/">Browse merch</a>
+              <Link className="button" href="/merch/">Browse merch</Link>
             </li>
             <li>
               <div>

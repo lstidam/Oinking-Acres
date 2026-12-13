@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { SqsSource } from '@/components/SqsImage';
 
 export type SiteEvent = {
   title: string;
@@ -8,7 +9,7 @@ export type SiteEvent = {
   shortDates: string;
   /** Suffix after the title in the Visit page list, e.g. ", at Evermore" */
   shortSuffix?: string;
-  poster?: { path: string; width: number; height: number; alt: string };
+  poster?: SqsSource;
   facts: [label: string, value: ReactNode][];
   details: ReactNode;
   link: { href: string; label: string; button: boolean };
