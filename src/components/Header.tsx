@@ -78,7 +78,16 @@ export function Header() {
         >
           Menu
         </button>
-        <nav className="max-md:w-full md:max-[66em]:-ml-2 js:max-md:peer-aria-[expanded=false]:hidden" id="site-nav" aria-label="Main">
+        <nav
+          className="max-md:w-full md:max-[66em]:-ml-2 js:max-md:peer-aria-[expanded=false]:hidden"
+          id="site-nav"
+          aria-label="Main"
+          // Choosing a link closes everything right away, even for the current page or a slow page load
+          onClick={(event) => {
+            if (!(event.target as Element).closest('a')) return;
+            setOpenSubmenu(null);
+            setMenuOpen(false);
+          }}>
           <ul className="m-0 flex list-none flex-wrap items-center gap-[0.15rem] p-0 *:mt-0 md:max-[66em]:gap-0 max-md:block max-md:py-2">
             {nav.map((entry) =>
               isMenu(entry) ? (
