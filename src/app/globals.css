@@ -54,10 +54,11 @@
   ol { list-style: decimal; }
   li + li { margin-top: 0.35em; }
 
-  a { color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.18em; }
+  /* Underline at half strength in the link's own color: still marks the link (WCAG 1.4.1) without shouting */
+  a { color: var(--color-teal); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; }
   /* hover only where a real pointer can hover, so taps on phones don't leave links stuck in hover */
   @media (hover: hover) {
-    a:hover { color: var(--color-teal-deep); text-decoration-thickness: 0.14em; }
+    a:hover { color: var(--color-teal-deep); text-decoration-color: currentColor; text-decoration-thickness: 0.12em; }
   }
 
   /* Two-tone focus ring: visible on white, teal, photos and the dark footer */

@@ -20,7 +20,7 @@ export default function ContactPage() {
               <h2>Get in touch</h2>
               <p>Email is the best way to reach us: <a href={`mailto:${site.email}`}>{site.email}</a></p>
               <address>Oinking Acres<br />8420 North County Road 650 East<br />Brownsburg, IN 46112</address>
-              <p className="mt-[1.1em]"><Link href="/visit/">Check when you can visit</Link></p>
+              <p className="mt-[1.1em]"><Link className="action-link" href="/visit/">Check when you can visit</Link></p>
               <h2>Surrendering an animal</h2>
               <p>Email us and we will reply as soon as we can. We receive far more requests than we can meet, so we usually cannot take animals from their owners.</p>
               <p>We are a farm animal rescue. We are not licensed for wildlife such as wild ducks, wild rabbits, or raccoons, and we are not set up to accept surrendered dogs or cats.</p>

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
+import { SocialIcon } from '@/components/SocialIcon';
 import { SqsImage } from '@/components/SqsImage';
+import { site } from '@/data/site';
 
 export const metadata: Metadata = {
   title: 'Stay Connected',
@@ -23,21 +25,21 @@ export default function StayConnectedPage() {
                 <h3>Instagram</h3>
                 <p>Daily life and animal updates</p>
               </div>
-              <a className="button" href="https://www.instagram.com/oinkingacresfarm/">Follow on Instagram</a>
+              <a className="button inline-flex items-center justify-center gap-2" href={site.social.instagram.href}><SocialIcon network="instagram" />Follow on Instagram</a>
             </li>
             <li>
               <div>
                 <h3>Facebook</h3>
                 <p>News and events</p>
               </div>
-              <a className="button" href="https://www.facebook.com/oinkingacres">Like on Facebook</a>
+              <a className="button inline-flex items-center justify-center gap-2" href={site.social.facebook.href}><SocialIcon network="facebook" />Like on Facebook</a>
             </li>
             <li>
               <div>
                 <h3>YouTube</h3>
                 <p>Videos from the farm</p>
               </div>
-              <a className="button" href="https://www.youtube.com/channel/UCVf9fjFwZwexL7xDyph75fg">Watch on YouTube</a>
+              <a className="button inline-flex items-center justify-center gap-2" href={site.social.youtube.href}><SocialIcon network="youtube" />Watch on YouTube</a>
             </li>
           </ul>
             </div>

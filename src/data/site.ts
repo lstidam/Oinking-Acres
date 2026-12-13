@@ -8,9 +8,9 @@ export const site = {
   donateUrl: 'https://www.indianapolisgives.org/organization/Oinkingacres',
   patreonUrl: 'https://www.patreon.com/oinkingacres',
   officialEventsUrl: 'https://oinkingacres.org/special-events',
-  social: [
-    { label: 'Instagram', href: 'https://www.instagram.com/oinkingacresfarm/' },
-    { label: 'Facebook', href: 'https://www.facebook.com/oinkingacres' },
-    { label: 'YouTube', href: 'https://www.youtube.com/channel/UCVf9fjFwZwexL7xDyph75fg' },
-  ],
+  social: {
+    instagram: { label: 'Instagram', href: 'https://www.instagram.com/oinkingacresfarm/' },
+    facebook: { label: 'Facebook', href: 'https://www.facebook.com/oinkingacres' },
+    youtube: { label: 'YouTube', href: 'https://www.youtube.com/channel/UCVf9fjFwZwexL7xDyph75fg' },
+  },
 } as const;
