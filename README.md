@@ -9,17 +9,28 @@ An unofficial, accessibility-focused redesign of [oinkingacres.org](https://oink
 - Text and button contrast of at least 4.5:1, and a visible focus ring everywhere.
 - No scrolling banner or autoplaying video.
 - Descriptive link text, one `h1` per page, and correctly nested headings.
-- Events sort into upcoming and past by date automatically (`js/events.js`).
+- Events sort into upcoming and past by date automatically (`src/components/EventDates.tsx`).
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder:
+Built with Next.js and TypeScript, exported as a static site. Needs Node.js 20.9 or newer.
 
 ```
-python -m http.server 8123
+npm install
+npm run dev
 ```
 
-Then visit http://localhost:8123.
+Then visit http://localhost:3000.
+
+To build the static site, run `npm run build`. The finished pages are written to `out/`, which any static host can serve. Preview it with `npm start`.
+
+## Editing
+
+- Pages: `src/app/<page>/page.tsx`
+- Navigation: `src/data/nav.ts`
+- Events (Special Events and Visit pages): `src/data/events.tsx`
+- Footer and contact details: `src/data/site.ts`
+- Styles: `src/app/globals.css`
 
 ## Notes
 
