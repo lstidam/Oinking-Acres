@@ -12,7 +12,7 @@ import { site } from '@/data/site';
 
 // Top-level nav entry; .nav-link is also the hook the outside-click handler looks for
 const navLink =
-  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline motion-safe:transition-colors motion-safe:duration-150 forced-colors:[&[aria-current]]:underline nav:rounded-pill nav:hover:bg-blush nav:aria-expanded:rounded-b-none nav:aria-expanded:bg-blush nav:[&[aria-current]]:bg-pig max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2 max-nav:hover:text-green max-nav:[&[aria-current]]:text-green';
+  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline motion-safe:transition-colors motion-safe:duration-150 forced-colors:[&[aria-current]]:underline nav:rounded-pill nav:hover:bg-blush nav:aria-expanded:bg-blush nav:[&[aria-current]]:bg-pig max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2 max-nav:hover:text-green max-nav:[&[aria-current]]:text-green';
 
 export function Header() {
   const pathname = usePathname();
@@ -61,7 +61,7 @@ export function Header() {
   };
 
   return (
-    <header className="relative z-10 border-b border-rule bg-cream nav:sticky nav:top-0 nav:bg-cream/85 nav:backdrop-blur-md" ref={headerRef} onKeyDown={onKeyDown}>
+    <header className="bevel-below relative z-10 bg-cream nav:sticky nav:top-0" ref={headerRef} onKeyDown={onKeyDown}>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 sm:gap-x-6">
         <Link className="flex items-center gap-2 py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-green hover:underline sm:gap-3" href="/">
           <Pig kind="pink" loading="eager" className="w-11 flex-none max-[22.5em]:hidden sm:w-14" /* hidden on the narrowest phones so the Menu button stays on the first row */ />
@@ -106,7 +106,7 @@ export function Header() {
                   >
                     {entry.label}
                   </button>
-                  <ul className="m-0 list-none p-0 *:mt-0 max-nav:pl-3 js:hidden js:peer-aria-expanded:block js:nav:absolute js:nav:top-full js:nav:left-0 js:nav:w-68 js:nav:overflow-hidden js:nav:rounded-card js:nav:rounded-tl-none js:nav:bg-blush js:nav:py-[0.4rem] js:nav:shadow-[0_12px_24px_-8px_rgb(43_29_26/0.25)]" id={entry.id}>
+                  <ul className="m-0 list-none p-0 *:mt-0 max-nav:pl-3 js:hidden js:peer-aria-expanded:block js:nav:absolute js:nav:top-full js:nav:left-0 js:nav:w-68 js:nav:overflow-hidden js:nav:rounded-card js:nav:bg-blush js:nav:py-[0.4rem] js:nav:shadow-[0_12px_24px_-8px_rgb(43_29_26/0.25)]" id={entry.id}>
                     {entry.items.map((item) => (
                       <li key={item.href}>
                         <Link

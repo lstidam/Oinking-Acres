@@ -201,8 +201,17 @@
 
 /* ---------- Photo banner with page title ---------- */
 @keyframes hero-bevel {
-  from { clip-path: inset(0 round var(--radius-card) var(--radius-card) 0 0); }
-  to { clip-path: inset(0 round var(--radius-card)); }
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 round 0 0 var(--radius-card) var(--radius-card)); }
+}
+
+/* Two inward curves hanging under the header: whatever is below (the hero, or content scrolling under the
+   sticky header) reads as bevelled at the top. Same fill as the header, so they are part of it */
+@utility bevel-below {
+  &::before, &::after { content: ''; position: absolute; top: 100%; width: var(--radius-card); height: var(--radius-card); pointer-events: none; }
+  &::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--radius-card) - 0.5px), var(--color-cream) var(--radius-card)); }
+  &::after { right: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--radius-card) - 0.5px), var(--color-cream) var(--radius-card)); }
+  @media (forced-colors: active) { &::before, &::after { display: none; } }
 }
 
 @utility banner {
@@ -218,8 +227,8 @@
   & p { max-width: 36rem; margin: 0.6rem 0 0; font-size: 1.35rem; line-height: 1.45; }
   /* Home hero fills the first screen below the header, within sane bounds on very short or tall screens.
      An even Pig Pink frost over the whole photo replaces the dark wash; alpha and blur keep Barn Ink text above 4.5:1 (measured) */
-  &.banner-home { z-index: 1; min-height: clamp(28rem, 100svh - 8rem, 60rem); clip-path: inset(0 round var(--radius-card)); }
-  /* Top corners are bevelled at rest; the bottom ones bevel in as you scroll (static all-round where unsupported or with reduced motion) */
+  &.banner-home { z-index: 1; min-height: clamp(28rem, 100svh - 8rem, 60rem); clip-path: inset(0 round 0 0 var(--radius-card) var(--radius-card)); }
+  /* Top corners come from the header (bevel-below); the bottom ones bevel in as you scroll (static where unsupported or with reduced motion) */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
       &.banner-home { animation: hero-bevel linear both; animation-timeline: scroll(root); animation-range: 0 40svh; }
