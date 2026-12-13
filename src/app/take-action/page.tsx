@@ -57,7 +57,7 @@ export default function TakeActionPage() {
                 <h3>Merch</h3>
                 <p>Shirts, mugs, calendars, and more.</p>
               </div>
-              <a className="button" href="merch.html">Browse merch</a>
+              <a className="button" href="/merch/">Browse merch</a>
             </li>
             <li>
               <div>

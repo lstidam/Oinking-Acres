@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />
       </head>
       <body>
-        <a className="skip-link" href="#main">
+        <a className="absolute -top-24 left-4 z-20 bg-white px-5 py-3 font-sans text-base font-semibold text-ink focus:top-4" href="#main">
           Skip to main content
         </a>
         <Header />

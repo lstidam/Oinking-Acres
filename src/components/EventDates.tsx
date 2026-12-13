@@ -25,7 +25,7 @@ function EventArticle({ event, today }: { event: SiteEvent; today: string | null
       {event.poster ? <SqsImage {...event.poster} sizes="20rem" /> : <div></div>}
       <div>
         <h3 className={ended ? 'event-ended' : undefined}>{event.title}</h3>
-        {event.ends === today && <p className="event-today">Last day: today</p>}
+        {event.ends === today && <p className="-mt-[0.2rem] mb-[0.9rem] inline-block rounded-2xl bg-teal-deep px-[0.7rem] py-[0.2rem] font-sans text-[0.95rem] font-semibold text-white">Last day: today</p>}
         <dl className="facts">
           {event.facts.map(([label, value]) => (
             <Fragment key={label}>
@@ -35,7 +35,7 @@ function EventArticle({ event, today }: { event: SiteEvent; today: string | null
           ))}
         </dl>
         {event.details}
-        <p className="event-link">
+        <p className="m-0">
           {ended ? (
             'This event has ended.'
           ) : (

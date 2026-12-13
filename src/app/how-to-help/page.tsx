@@ -70,7 +70,7 @@ export default function HowToHelpPage() {
 
       <section className="section tinted">
         <div className="wrap">
-          <div className="split wide-text">
+          <div className="split split-wide">
             <div>
               <h2>Volunteer</h2>
               <p>Running a sanctuary is hard work, and volunteers are a vital part of it. We need people who can help with daily farm life on a regular basis.</p>
@@ -92,7 +92,7 @@ export default function HowToHelpPage() {
             <h2>Become a corporate sponsor</h2>
             <p>Sponsors pay for animal care, rescues, education, and better facilities. Your company gets recognition online, at events, and at the farm, along with regular reports on what your support achieved.</p>
           </div>
-          <div className="table-scroll" role="region" aria-labelledby="packages" tabIndex={0}>
+          <div className="overflow-x-auto" role="region" aria-labelledby="packages" tabIndex={0}>
             <table>
               <caption id="packages">Sponsorship packages</caption>
               <thead><tr><th scope="col">Package</th><th scope="col">Gift</th><th scope="col">What you receive</th></tr></thead>
@@ -106,7 +106,7 @@ export default function HowToHelpPage() {
               </tbody>
             </table>
           </div>
-          <p className="space-above-lg">Your support also makes community events possible, such as the Valenswine Party, Farm Yoga, and the Great Pumpkin Drop.</p>
+          <p className="mt-6">Your support also makes community events possible, such as the Valenswine Party, Farm Yoga, and the Great Pumpkin Drop.</p>
           <p>To talk about a package, email Denelle Key, Community Relations Coordinator, at <a href="mailto:denelle@oinkingacres.org">denelle@oinkingacres.org</a>.</p>
         </div>
       </section>

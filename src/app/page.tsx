@@ -19,7 +19,7 @@ export default function HomePage() {
           </div>
         </div>
       </div>
-      <div className="notice"><div className="wrap"><p>The farm is closed for the season. You can visit only during <Link href="/special-events/">special events</Link>.</p></div></div>
+      <div className="bg-teal-deep font-sans text-[0.95rem] font-medium text-white [&_a]:text-white [&_p]:m-0 [&_p]:py-[0.65rem]"><div className="wrap"><p>The farm is closed for the season. You can visit only during <Link href="/special-events/">special events</Link>.</p></div></div>
 
       <section className="section">
         <div className="wrap">
@@ -42,7 +42,7 @@ export default function HomePage() {
             <div>
               <h2>About the farm</h2>
               <p>Read about our mission, how the farm grew, and what our rescue work has achieved since 2017.</p>
-              <a className="button" href="what-we-do.html">See what we do</a>
+              <a className="button" href="/what-we-do/">See what we do</a>
             </div>
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function HomePage() {
             <div>
               <h2>Take action</h2>
               <p>We run entirely on donations. Give once, join monthly, or send something from our wish list.</p>
-              <a className="button" href="take-action.html">Find a way to give</a>
+              <a className="button" href="/take-action/">Find a way to give</a>
             </div>
             <SqsImage path="1692408096925-8WB8BCFA566ZU32JGPSO/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={2500} height={1667} alt="Two brown and white goats side by side, one with its nose in the air" />
           </div>

@@ -19,7 +19,7 @@ export default function DonateYourPumpkinsPage() {
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="split wide-text">
+          <div className="split split-wide">
             <div>
               <h2>Save your pumpkins for the pigs</h2>
               <p>From October 31, look for the crates by our sign. You can drop off pumpkins on any day, at any time.</p>

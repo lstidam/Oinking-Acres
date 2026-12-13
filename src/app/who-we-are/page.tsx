@@ -24,25 +24,25 @@ export default function WhoWeArePage() {
             <li>
               <SqsImage path="a61449b5-4d00-4b50-a5b4-1fbe04607708/Screenshot+2022-02-28+at+9.14.27+PM.jpeg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1125} height={1352} alt="Olivia Head smiling and holding a piglet" />
               <h3>Olivia Head</h3>
-              <p className="role">Founder</p>
+              <p className="meta">Founder</p>
               <p>Olivia adopted her first pig at 14. At 16, with help from her mom, Adele, she turned the family farm into a haven for unwanted pigs. She runs daily operations and social media, and knows every animal by name.</p>
             </li>
             <li>
               <SqsImage path="b6c6fe22-1efc-45eb-9c6d-8ab67036628c/E3FA5CCA-B02C-4BDD-9974-8775D2EC81E6.PNG" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1024} height={1536} alt="Denelle Key crouching next to a large pig in a barn" />
               <h3>Denelle Key</h3>
-              <p className="role">Community Relations Coordinator and Finance</p>
+              <p className="meta">Community Relations Coordinator and Finance</p>
               <p>Denelle began volunteering in 2021 after hearing Theo’s story. With over 20 years in specialized banking, she looks after donors, events, and budgets. She lives in Indianapolis with four cats.</p>
             </li>
             <li>
               <SqsImage path="4815dca5-1eb9-46eb-9067-f7c67dbd3b07/IMG_20B90750885F-1.jpeg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1179} height={1445} alt="Adele Head hugging a piglet on a grassy hill" />
               <h3>Adele Head</h3>
-              <p className="role">Team member</p>
+              <p className="meta">Team member</p>
               <p>Adele is a business owner and mother of four who rescued her first pig in 1997. She helped Olivia start the sanctuary and spends her free time caring for the animals.</p>
             </li>
             <li>
               <SqsImage path="fdef506b-c36f-444c-bf66-accc912ff825/Rupe+and+Mom.jpg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={960} height={720} alt="Toni Howley kissing a black pig on the snout" />
               <h3>Toni Howley</h3>
-              <p className="role">Intake Coordinator</p>
+              <p className="meta">Intake Coordinator</p>
               <p>Toni coordinates incoming animals. She worked in dog rescue until she adopted Rupert the pig, and now cares for some of our elderly and special-needs pigs at home.</p>
             </li>
           </ul>

@@ -21,7 +21,7 @@ export default function VisitPage() {
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="split wide-text top">
+          <div className="split split-wide split-top">
             <div>
               <h2>When you can visit</h2>
               <p>The farm is closed for the season. You can visit only during <Link href="/special-events/">special events</Link>.</p>
@@ -47,7 +47,7 @@ export default function VisitPage() {
 
       <section className="section tinted">
         <div className="wrap">
-          <div className="split top">
+          <div className="split split-top">
             <div>
               <h2>Accessibility</h2>
               <ul>
@@ -108,10 +108,10 @@ export default function VisitPage() {
                 <h3>Patio rental</h3>
                 <p>Host a birthday, shower, or other small gathering at the farm.</p>
               </div>
-              <a className="button" href="the-patio.html">See patio details</a>
+              <a className="button" href="/the-patio/">See patio details</a>
             </li>
           </ul>
-          <p className="space-above-lg">We sometimes close for bad weather, rescues, or vet visits. Please check <Link href="/stay-connected/">our social media</Link> before you set out.</p>
+          <p className="mt-6">We sometimes close for bad weather, rescues, or vet visits. Please check <Link href="/stay-connected/">our social media</Link> before you set out.</p>
         </div>
       </section>
     </>

@@ -23,7 +23,7 @@ export default function BuyAnAnimalAPresentPage() {
             <h2>Pick a gift and we will collect it</h2>
             <p>Your payment goes toward that item on our weekly feed run. It is the most practical and economical way to keep everyone fed and warm. Links lead to checkout on the official site.</p>
           </div>
-          <ul className="cards contain">
+          <ul className="cards cards-contain">
             <li>
               <SqsImage path="ee539e5e-9eb2-4f57-88f0-7ff0de9b2058/IMG_5717.jpg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1179} height={1504} alt="A bag of DuMOR hog grower feed" />
               <h3>Pig feed</h3>

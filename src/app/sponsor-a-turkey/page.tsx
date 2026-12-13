@@ -19,7 +19,7 @@ export default function SponsorATurkeyPage() {
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="split wide-text">
+          <div className="split split-wide">
             <div>
               <h2>Start a kinder tradition</h2>
               <p>This year, celebrate a turkey’s life instead of eating one. Over 46 million turkeys are killed each year for Thanksgiving. The ones who live with us were rescued from that fate.</p>

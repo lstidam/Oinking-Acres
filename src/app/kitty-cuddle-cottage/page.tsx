@@ -19,7 +19,7 @@ export default function KittyCuddleCottagePage() {
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="split wide-text">
+          <div className="split split-wide">
             <div>
               <h2>A place for cats who need one</h2>
               <p>We get an overwhelming number of calls about unwanted cats and kittens. The cottage is where we care for the ones we take in, and where you can spend time with those ready for a home.</p>

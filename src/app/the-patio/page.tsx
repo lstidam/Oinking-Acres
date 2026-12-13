@@ -19,7 +19,7 @@ export default function ThePatioPage() {
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="split wide-text top">
+          <div className="split split-wide split-top">
             <div>
               <h2>Have your event at the farm</h2>
               <p>Our patio suits birthdays, showers, and other small gatherings, and your booking supports the sanctuary. It has picnic tables and umbrellas.</p>

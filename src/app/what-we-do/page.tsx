@@ -19,7 +19,7 @@ export default function WhatWeDoPage() {
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="split wide-text">
+          <div className="split split-wide">
             <div>
               <h2>Our mission</h2>
               <p>We rescue, rehabilitate, and speak up for pigs and other farm animals in our community who have been abandoned, neglected, abused, or are no longer wanted. Every animal we take in has permanent sanctuary.</p>

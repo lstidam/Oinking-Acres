@@ -30,7 +30,8 @@ To build the static site, run `npm run build`. The finished pages are written to
 - Navigation: `src/data/nav.ts`
 - Events (Special Events and Visit pages): `src/data/events.tsx`
 - Footer and contact details: `src/data/site.ts`
-- Styles: `src/app/globals.css`
+- Styles: Tailwind CSS v4. Theme colors and shared patterns (`wrap`, `section`, `button`, `banner`, `split`, `cards`…) are in `src/app/globals.css`
+- Tests: `npm run test:e2e` (Playwright; first run `npx playwright install chromium`)
 
 ## Notes
 

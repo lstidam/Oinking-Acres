@@ -20,7 +20,7 @@ export default function EvermorePage() {
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="split wide-text top">
+          <div className="split split-wide split-top">
             <div>
               <h2>A second home for big animals</h2>
               <p>Evermore is 78 acres in Lizton, just 8 miles from our main sanctuary. Wooded, quiet, and crossed by a creek, it gives big pigs, cows, sheep, and other large animals more space than we can offer in Brownsburg.</p>
@@ -44,7 +44,7 @@ export default function EvermorePage() {
 
       <section className="section">
         <div className="wrap">
-          <div className="split top">
+          <div className="split split-top">
             <div>
               <h2>What is done</h2>
               <ul>
