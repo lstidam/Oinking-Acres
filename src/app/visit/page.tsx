@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { UpcomingDatesList } from '@/components/EventDates';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default function VisitPage() {
               {/* Ticket links live with each event in src/data/events.tsx, so they disappear once the event ends */}
               <div className="button-row"><Link className="button" href="/special-events/">Find tickets for upcoming events</Link></div>
             </div>
-            <SqsImage path="1692408278810-7H9MJQ6MDBYL6TF1CNWL/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={1875} height={2500} alt="A white goat with small horns standing on a roof and looking down" />
+            <SqsImage path="1692408278810-7H9MJQ6MDBYL6TF1CNWL/image-asset.jpeg" sizes={SIZES.half} width={1875} height={2500} alt="A white goat with small horns standing on a roof and looking down" />
           </div>
         </div>
       </section>
@@ -66,7 +66,7 @@ export default function VisitPage() {
       <section className="section">
         <div className="wrap">
           <div className="split">
-            <SqsImage path="1692408318373-KMC0WTT1YBIEE5CYNFVU/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={2500} height={1667} alt="A woman crouching to feed a large pink pig by hand" />
+            <SqsImage path="1692408318373-KMC0WTT1YBIEE5CYNFVU/image-asset.jpeg" sizes={SIZES.half} width={2500} height={1667} alt="A woman crouching to feed a large pink pig by hand" />
             <div>
               <h2>While you are here</h2>
               <h3>Kitty Cuddle Cottage</h3>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 
 export const metadata: Metadata = {
   title: 'Sponsor a Turkey',
@@ -28,7 +28,7 @@ export default function SponsorATurkeyPage() {
               </ul>
               <a className="button" href="https://oinkingacres.org/sponsor-a-turkey">Sponsor a turkey on the official site</a>
             </div>
-            <SqsImage path="1699285742364-HYRHU5P2798ROL7A96W9/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={1667} height={2500} alt="A turkey with a red head and fanned white-tipped tail feathers" />
+            <SqsImage path="1699285742364-HYRHU5P2798ROL7A96W9/image-asset.jpeg" sizes={SIZES.half} width={1667} height={2500} alt="A turkey with a red head and fanned white-tipped tail feathers" />
           </div>
         </div>
       </section>

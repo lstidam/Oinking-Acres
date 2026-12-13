@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function ContactPage() {
               <p>Email us and we will reply as soon as we can. We receive far more requests than we can meet, so we usually cannot take animals from their owners.</p>
               <p>We are a farm animal rescue. We are not licensed for wildlife such as wild ducks, wild rabbits, or raccoons, and we are not set up to accept surrendered dogs or cats.</p>
             </div>
-            <SqsImage path="1568599893902-O601W7JEBN72AGW124JA/IMG_8835.JPG" sizes="(min-width: 52em) 33rem, 100vw" width={2500} height={3333} alt="Two black pigs walking across a dirt paddock at sunset" />
+            <SqsImage path="1568599893902-O601W7JEBN72AGW124JA/IMG_8835.JPG" sizes={SIZES.half} width={2500} height={3333} alt="Two black pigs walking across a dirt paddock at sunset" />
           </div>
         </div>
       </section>

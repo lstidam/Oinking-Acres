@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
 import { SocialIcon } from '@/components/SocialIcon';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -43,7 +43,7 @@ export default function StayConnectedPage() {
             </li>
           </ul>
             </div>
-            <SqsImage path="1621739342494-8DJFXJ2J2FKVFKWNLDV6/IMG-8440.jpg" sizes="(min-width: 52em) 33rem, 100vw" width={1125} height={1447} alt="A black and white pig lying at the base of a tree" />
+            <SqsImage path="1621739342494-8DJFXJ2J2FKVFKWNLDV6/IMG-8440.jpg" sizes={SIZES.half} width={1125} height={1447} alt="A black and white pig lying at the base of a tree" />
           </div>
         </div>
       </section>

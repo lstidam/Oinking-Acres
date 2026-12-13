@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function ThePatioPage() {
               </dl>
               <a className="button" href={`mailto:${site.email}?subject=Patio%20rental`}>Email us to rent the patio</a>
             </div>
-            <SqsImage path="cdfef0e8-3ca2-4e21-9205-3bfaa2871ef3/tempImageHAZMO1.jpg" sizes="(min-width: 52em) 33rem, 100vw" width={3024} height={4032} alt="Guests chatting around white picnic tables under patio umbrellas" />
+            <SqsImage path="cdfef0e8-3ca2-4e21-9205-3bfaa2871ef3/tempImageHAZMO1.jpg" sizes={SIZES.half} width={3024} height={4032} alt="Guests chatting around white picnic tables under patio umbrellas" />
           </div>
         </div>
       </section>

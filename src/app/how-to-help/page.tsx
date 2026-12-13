@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -76,7 +76,7 @@ export default function HowToHelpPage() {
               <p><a className="action-link" href="https://oinkingacres.org/s/Oinking-Acres-Volunteer-Requirements.docx">Read the volunteer guidelines and FAQ (Word document)</a></p>
               <a className="button" href="https://form.jotform.com/80356639266162">Apply to volunteer</a>
             </div>
-            <SqsImage path="42d7b869-9a49-437a-afaf-5bc200d138a4/IMG_8196.jpg" sizes="(min-width: 52em) 33rem, 100vw" width={1125} height={1680} alt="A small white pig sitting on wood chips in a barn" />
+            <SqsImage path="42d7b869-9a49-437a-afaf-5bc200d138a4/IMG_8196.jpg" sizes={SIZES.half} width={1125} height={1680} alt="A small white pig sitting on wood chips in a barn" />
           </div>
         </div>
       </section>

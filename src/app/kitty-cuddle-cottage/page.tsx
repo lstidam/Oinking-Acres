@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 
 export const metadata: Metadata = {
   title: 'Kitty Cuddle Cottage',
@@ -23,7 +23,7 @@ export default function KittyCuddleCottagePage() {
                 <dt>Ages</dt><dd>Best for children over 8, with an adult</dd>
               </dl>
             </div>
-            <SqsImage path="3cafa5fa-cce8-4870-a765-c1b8eeaccdc7/Screenshot+2025-09-17+at+2.38.45%E2%80%AFPM.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={1179} height={1462} alt="The Kitty Cuddle Cottage, a small wooden cabin with a red roof and front porch" />
+            <SqsImage path="3cafa5fa-cce8-4870-a765-c1b8eeaccdc7/Screenshot+2025-09-17+at+2.38.45%E2%80%AFPM.jpeg" sizes={SIZES.half} width={1179} height={1462} alt="The Kitty Cuddle Cottage, a small wooden cabin with a red roof and front porch" />
           </div>
         </div>
       </section>
@@ -33,37 +33,37 @@ export default function KittyCuddleCottagePage() {
           <h2>Cats looking for a home</h2>
           <ul className="cards">
             <li>
-              <SqsImage path="33041804-ed9f-4c06-bc13-06ad34c1fccd/tempImagejByxev.jpg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={3024} height={4032} alt="Maddox, a white kitten with gray-brown patches on his head, sitting on a ladder" />
+              <SqsImage path="33041804-ed9f-4c06-bc13-06ad34c1fccd/tempImagejByxev.jpg" sizes={SIZES.third} width={3024} height={4032} alt="Maddox, a white kitten with gray-brown patches on his head, sitting on a ladder" />
               <h3>Maddox</h3>
               <p>16 weeks old, brown and white domestic shorthair, neutered male</p>
             </li>
             <li>
-              <SqsImage path="f5163786-2a04-4417-95b7-9ce1b2f98c52/Screenshot+2026-10-08+at+1.36.31%E2%80%AFPM.jpeg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1179} height={1412} alt="Lola, a white cat with gray patches, standing on a wooden step" />
+              <SqsImage path="f5163786-2a04-4417-95b7-9ce1b2f98c52/Screenshot+2026-10-08+at+1.36.31%E2%80%AFPM.jpeg" sizes={SIZES.third} width={1179} height={1412} alt="Lola, a white cat with gray patches, standing on a wooden step" />
               <h3>Lola</h3>
               <p>2 years old, gray and white domestic shorthair, spayed female</p>
             </li>
             <li>
-              <SqsImage path="648093af-9842-4218-b735-4f75ef2d37c4/tempImage2ars6d.jpg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={3024} height={4032} alt="Tiger, an orange tabby cat, lying on a shelf and tilting his head" />
+              <SqsImage path="648093af-9842-4218-b735-4f75ef2d37c4/tempImage2ars6d.jpg" sizes={SIZES.third} width={3024} height={4032} alt="Tiger, an orange tabby cat, lying on a shelf and tilting his head" />
               <h3>Tiger</h3>
               <p>7 years old, orange tabby domestic shorthair, neutered male</p>
             </li>
             <li>
-              <SqsImage path="d55a2448-a2e7-40e8-9d91-d29a8e5cb725/tempImagefqXJNy.jpg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={3024} height={4032} alt="Murdoch, a white kitten with a gray cap and dark tail, standing by a window" />
+              <SqsImage path="d55a2448-a2e7-40e8-9d91-d29a8e5cb725/tempImagefqXJNy.jpg" sizes={SIZES.third} width={3024} height={4032} alt="Murdoch, a white kitten with a gray cap and dark tail, standing by a window" />
               <h3>Murdoch</h3>
               <p>16 weeks old, brown and white domestic shorthair, neutered male</p>
             </li>
             <li>
-              <SqsImage path="d7c5178b-7a9a-4e59-87f3-bf198bf6831d/tempImageP3nksY.jpg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={3024} height={4032} alt="Sushi, a white, orange and brown calico cat, crouching on a rug" />
+              <SqsImage path="d7c5178b-7a9a-4e59-87f3-bf198bf6831d/tempImageP3nksY.jpg" sizes={SIZES.third} width={3024} height={4032} alt="Sushi, a white, orange and brown calico cat, crouching on a rug" />
               <h3>Sushi, or Momma Kitty</h3>
               <p>3 to 5 years old, calico domestic shorthair, female</p>
             </li>
             <li>
-              <SqsImage path="830cda3b-aff6-4f53-b874-168226bc1c1e/tempImageN3iTL8.jpg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={3024} height={4032} alt="Daisy, a gray kitten, standing beside a white ladder" />
+              <SqsImage path="830cda3b-aff6-4f53-b874-168226bc1c1e/tempImageN3iTL8.jpg" sizes={SIZES.third} width={3024} height={4032} alt="Daisy, a gray kitten, standing beside a white ladder" />
               <h3>Daisy</h3>
               <p>6 months old, gray domestic shorthair, female</p>
             </li>
             <li>
-              <SqsImage path="0fe17984-517b-4cca-85ba-ccb874b0c398/tempImage2jUrfg.jpg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={3024} height={4032} alt="Saturn, a brown tabby and white kitten, being held up in a person’s hands" />
+              <SqsImage path="0fe17984-517b-4cca-85ba-ccb874b0c398/tempImage2jUrfg.jpg" sizes={SIZES.third} width={3024} height={4032} alt="Saturn, a brown tabby and white kitten, being held up in a person’s hands" />
               <h3>Saturn</h3>
               <p>16 weeks old, brown and white domestic shorthair, female</p>
             </li>

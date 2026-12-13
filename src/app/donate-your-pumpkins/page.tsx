@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 
 export const metadata: Metadata = {
   title: 'Donate Your Pumpkins',
@@ -28,7 +28,7 @@ export default function DonateYourPumpkinsPage() {
               <h3>Where to bring them</h3>
               <address>8420 North County Road 650 East<br />Brownsburg, IN 46112</address>
             </div>
-            <SqsImage path="1699291335709-6RW5KDN8X97YNV6V7OJ0/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={1667} height={2500} alt="Orange pumpkins piled on and around an old wooden wagon" />
+            <SqsImage path="1699291335709-6RW5KDN8X97YNV6V7OJ0/image-asset.jpeg" sizes={SIZES.half} width={1667} height={2500} alt="Orange pumpkins piled on and around an old wooden wagon" />
           </div>
         </div>
       </section>

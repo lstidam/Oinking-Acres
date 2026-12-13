@@ -14,6 +14,8 @@
 }
 
 @theme {
+  /* Width where the full nav fits on one row beside the logo; below it the Menu button takes over */
+  --breakpoint-nav: 60em;
   --color-ink: #1f1f1f; /* 16.5:1 on white */
   --color-ink-soft: #444; /* 9.7:1 on white */
   --color-teal: #0b6b63; /* 6.4:1 on white; darker version of the original #36b3a8 */
@@ -82,8 +84,9 @@
 }
 
 /* ---------- Layout ---------- */
+/* Content column: fluid side gutters, wide enough to use large screens without endless line lengths (text is capped by .prose) */
 @utility wrap {
-  width: min(100% - 2.5rem, 72rem);
+  width: min(100% - 2 * clamp(1.25rem, 2.5vw, 3rem), 84rem);
   margin-inline: auto;
 }
 
@@ -183,7 +186,8 @@
   &::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.56); z-index: 1; }
   & h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); letter-spacing: -0.01em; }
   & p { max-width: 36rem; margin: 0.6rem 0 0; font-size: 1.35rem; line-height: 1.45; }
-  &.banner-home { min-height: min(38rem, 78vh); }
+  /* Home hero fills the first screen below the header, within sane bounds on very short or tall screens */
+  &.banner-home { min-height: clamp(28rem, 100svh - 8rem, 60rem); }
   &.banner-home h1 { font-size: clamp(2.3rem, 1.3rem + 4.6vw, 4.75rem); line-height: 1.08; letter-spacing: -0.02em; }
 }
 
@@ -201,11 +205,13 @@
   gap: 2rem clamp(2rem, 5vw, 4.5rem);
   align-items: center;
   &.split-top { align-items: start; }
-  @media (min-width: 52em) {
+  @media (min-width: 48em) {
     grid-template-columns: 1fr 1fr;
     &.split-wide { grid-template-columns: 3fr 2fr; }
+    /* Beside long text the photo stays in view while reading */
+    &.split-top > img { position: sticky; top: 1.5rem; }
   }
-  & img { width: 100%; max-height: 36rem; object-fit: cover; }
+  & img { width: 100%; max-height: min(36rem, 85svh); object-fit: cover; }
 }
 
 @utility gallery {
@@ -255,7 +261,10 @@
   gap: 1.5rem 3rem;
   & + & { margin-top: 3.5rem; padding-top: 3.5rem; border-top: 1px solid var(--color-rule); }
   & img { width: 100%; max-width: 20rem; }
-  @media (min-width: 46em) { grid-template-columns: 18rem 1fr; }
+  @media (min-width: 46em) {
+    grid-template-columns: 18rem 1fr;
+    & > img { position: sticky; top: 1.5rem; } /* poster stays beside the details while reading */
+  }
   .past-events & { margin: 0 0 2.5rem; padding: 0 0 2.5rem; border-top: 0; border-bottom: 1px solid var(--color-rule); }
   .past-events & img { max-width: 10rem; }
   @media (min-width: 46em) { .past-events & { grid-template-columns: 10rem 1fr; } }

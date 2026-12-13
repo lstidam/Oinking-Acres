@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function EvermorePage() {
         <p>Oinking Acres began with potbellied pigs, who often lose their homes because people underestimate the commitment. Then Theo and Rogue arrived. They showed us what large-breed pigs face: most are killed at five to six months old, and only a handful of places nationwide can take them in.</p>
         <p>Theo, Rogue, Rebel, Ripley, Riot, and Reign will be Evermore’s founding family of pigs.</p>
             </div>
-            <SqsImage path="1781639945955-VHI989Y2JQQ6RJ6EM7L1/unsplash-image-nG_Y_TG3O-w.jpg" sizes="(min-width: 52em) 33rem, 100vw" width={2500} height={1667} alt="A pink pig grazing on a grassy hillside" />
+            <SqsImage path="1781639945955-VHI989Y2JQQ6RJ6EM7L1/unsplash-image-nG_Y_TG3O-w.jpg" sizes={SIZES.half} width={2500} height={1667} alt="A pink pig grazing on a grassy hillside" />
           </div>
         </div>
       </section>

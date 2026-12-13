@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageBanner } from '@/components/PageBanner';
-import { SqsImage } from '@/components/SqsImage';
+import { SIZES, SqsImage } from '@/components/SqsImage';
 import { site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -24,9 +24,9 @@ export default function HomePage() {
             <p>We are a 501(c)(3) nonprofit in Brownsburg, Indiana. We rescue as many farm animals as we can, teach people why rescue matters, and give every animal we take in a safe home for life.</p>
           </div>
           <div className="gallery">
-            <SqsImage path="1692407862014-0LHAP4E468RSWW5ZI3CT/image-asset.jpeg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={1669} height={2500} alt="A white duck with an orange bill standing on grass" />
-            <SqsImage path="1692407825233-REWQ824XQ4755816BR1V/image-asset.jpeg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={2500} height={1876} alt="A woolly white sheep facing the camera with its flock behind it" />
-            <SqsImage path="1692407941989-6OI9HNG0ZRY0DMOM6B37/image-asset.jpeg" sizes="(min-width: 62em) 22rem, (min-width: 40em) 45vw, 100vw" width={2500} height={2500} alt="A cream-colored cow resting in tall grass under a blue sky" />
+            <SqsImage path="1692407862014-0LHAP4E468RSWW5ZI3CT/image-asset.jpeg" sizes={SIZES.third} width={1669} height={2500} alt="A white duck with an orange bill standing on grass" />
+            <SqsImage path="1692407825233-REWQ824XQ4755816BR1V/image-asset.jpeg" sizes={SIZES.third} width={2500} height={1876} alt="A woolly white sheep facing the camera with its flock behind it" />
+            <SqsImage path="1692407941989-6OI9HNG0ZRY0DMOM6B37/image-asset.jpeg" sizes={SIZES.third} width={2500} height={2500} alt="A cream-colored cow resting in tall grass under a blue sky" />
           </div>
         </div>
       </section>
@@ -34,7 +34,7 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="split">
-            <SqsImage path="1692408004252-2CKSQO5U69OM9PZWE8N7/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={2500} height={1875} alt="A brown donkey with tall ears standing beside a hedge" />
+            <SqsImage path="1692408004252-2CKSQO5U69OM9PZWE8N7/image-asset.jpeg" sizes={SIZES.half} width={2500} height={1875} alt="A brown donkey with tall ears standing beside a hedge" />
             <div>
               <h2>About the farm</h2>
         <p>Read about our mission, how the farm grew, and what our rescue work has achieved since 2017.</p>
@@ -52,7 +52,7 @@ export default function HomePage() {
         <p>We run entirely on donations. Give once, join monthly, or send something from our wish list.</p>
               <Link className="button" href="/take-action/">Find a way to give</Link>
             </div>
-            <SqsImage path="1692408096925-8WB8BCFA566ZU32JGPSO/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={2500} height={1667} alt="Two brown and white goats side by side, one with its nose in the air" />
+            <SqsImage path="1692408096925-8WB8BCFA566ZU32JGPSO/image-asset.jpeg" sizes={SIZES.half} width={2500} height={1667} alt="Two brown and white goats side by side, one with its nose in the air" />
           </div>
         </div>
       </section>
