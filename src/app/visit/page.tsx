@@ -35,10 +35,8 @@ export default function VisitPage() {
                 <dt>Last entry</dt><dd>30 minutes before closing</dd>
               </dl>
               <p>Online tickets are for a set time and cannot be refunded or transferred, so check your date before you buy. All proceeds go to the animals’ care.</p>
-              <div className="button-row">
-                <a className="button" href="https://www.tickettailor.com/events/oinkingacres/2516273">Buy tickets for December 12 and 13</a>
-                <a className="button" href="https://www.tickettailor.com/events/oinkingacres/2496709">Book Tours with Tanner at Evermore</a>
-              </div>
+              {/* Ticket links live with each event in src/data/events.tsx, so they disappear once the event ends */}
+              <div className="button-row"><Link className="button" href="/special-events/">Find tickets for upcoming events</Link></div>
             </div>
             <SqsImage path="1692408278810-7H9MJQ6MDBYL6TF1CNWL/image-asset.jpeg" sizes="(min-width: 52em) 33rem, 100vw" width={1875} height={2500} alt="A white goat with small horns standing on a roof and looking down" />
           </div>
