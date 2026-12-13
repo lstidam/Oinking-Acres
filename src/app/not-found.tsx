@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <section className="section">
       <div className="wrap">
-        <div className="split">
+        <div className="split split-match">
           <PigCard pig="spotted" title="We can’t find that page" headingLevel="h1">
             <p>It may have moved when the site was redesigned. These pages are a good place to start:</p>
             <div className="button-row justify-center">

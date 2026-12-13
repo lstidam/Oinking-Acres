@@ -50,7 +50,7 @@ export default function HomePage() {
 
       <section className="section">
         <div className="wrap">
-          <div className="split">
+          <div className="split split-match">
             <PigCard title="Take action">
               <p>We run entirely on donations. Give once, join monthly, or send something from our wish list.</p>
               <Link className="button" href="/take-action/">Find a way to give</Link>

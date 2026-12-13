@@ -232,11 +232,15 @@
   gap: 2rem clamp(2rem, 5vw, 4.5rem);
   align-items: center;
   &.split-top { align-items: start; }
+  /* PigCard beside a photo: room above for the peeking pig, and both columns share top and bottom edges */
+  &.split-match { padding-top: 7rem; }
   @media (min-width: 48em) {
     grid-template-columns: 1fr 1fr;
     &.split-wide { grid-template-columns: 3fr 2fr; }
     /* Beside long text the photo stays in view while reading */
     &.split-top > img { position: sticky; top: 1.5rem; }
+    &.split-match { align-items: stretch; }
+    &.split-match > img { height: 100%; max-height: none; }
   }
   & > img { width: 100%; max-height: min(36rem, 85svh); object-fit: cover; border-radius: var(--radius-card); } /* direct children only: leaves PigCard pigs alone */
 }

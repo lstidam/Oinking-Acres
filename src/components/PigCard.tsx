@@ -3,11 +3,11 @@ import { Pig } from '@/components/Pig';
 
 /**
  * The farm's signature card: soft Pig Pink panel, a pig head
- * peeking over the top edge, and a berry heart divider (from its own printed cards).
+ * peeking over the top edge (the row above it needs room for the pig: put it in `split split-match`), and a berry heart divider (from its own printed cards).
  */
 export function PigCard({ pig = 'pink', title, headingLevel: H = 'h2', children }: { pig?: 'pink' | 'spotted'; title: ReactNode; headingLevel?: 'h1' | 'h2'; children: ReactNode }) {
   return (
-    <div className="relative mt-28 rounded-card bg-pig px-6 pt-24 pb-10 text-center text-ink sm:px-10 [&_p]:mx-auto [&_p]:max-w-[34rem]">
+    <div className="relative flex flex-col justify-center rounded-card bg-pig px-6 pt-24 pb-10 text-center text-ink sm:px-10 [&_p]:mx-auto [&_p]:max-w-[34rem]">
       <Pig kind={pig} className="absolute top-0 left-1/2 w-44 -translate-x-1/2 -translate-y-[62%] sm:w-52" />
       <H className="mb-3">{title}</H>
       <div className="mx-auto mb-6 flex max-w-xs items-center gap-3 text-berry" aria-hidden="true">
