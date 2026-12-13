@@ -22,6 +22,7 @@
   --color-tint: #e9f5f3;
   --color-line: #767676; /* 4.5:1, safe for control borders */
   --color-rule: #d9dfde; /* decorative dividers only */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out for press feedback */
 }
 
 /* ---------- Element defaults (Preflight resets these, so they are restored here) ---------- */
@@ -54,7 +55,10 @@
   li + li { margin-top: 0.35em; }
 
   a { color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.18em; }
-  a:hover { color: var(--color-teal-deep); text-decoration-thickness: 0.14em; }
+  /* hover only where a real pointer can hover, so taps on phones don't leave links stuck in hover */
+  @media (hover: hover) {
+    a:hover { color: var(--color-teal-deep); text-decoration-thickness: 0.14em; }
+  }
 
   /* Two-tone focus ring: visible on white, teal, photos and the dark footer */
   :focus-visible {
@@ -116,10 +120,14 @@
   line-height: 1.35;
   text-align: center;
   text-decoration: none;
-  &:hover { background: var(--color-teal-deep); border-color: var(--color-teal-deep); color: #fff; text-decoration: underline; }
+  @media (hover: hover) {
+    &:hover { background: var(--color-teal-deep); border-color: var(--color-teal-deep); color: #fff; text-decoration: underline; }
+  }
   &:focus-visible { border-radius: 2rem; }
   @media (prefers-reduced-motion: no-preference) {
-    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.16s var(--ease-out);
+    /* press feedback on pointer-down; reduced motion keeps only the color change */
+    &:active { transform: scale(0.97); }
   }
 }
 
@@ -140,10 +148,10 @@
   & img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 30%; }
   /* white text stays at 4.5:1 or better even over a white photo */
   &::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.56); z-index: 1; }
-  & h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); }
+  & h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); letter-spacing: -0.01em; }
   & p { max-width: 36rem; margin: 0.6rem 0 0; font-size: 1.35rem; line-height: 1.45; }
   &.banner-home { min-height: min(38rem, 78vh); }
-  &.banner-home h1 { font-size: clamp(2.3rem, 1.3rem + 4.6vw, 4.75rem); line-height: 1.08; }
+  &.banner-home h1 { font-size: clamp(2.3rem, 1.3rem + 4.6vw, 4.75rem); line-height: 1.08; letter-spacing: -0.02em; }
 }
 
 @utility banner-text {
