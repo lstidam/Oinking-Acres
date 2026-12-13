@@ -22,7 +22,7 @@ npm run dev
 
 Then visit http://localhost:3000.
 
-To build the static site, run `npm run build`. The finished pages are written to `out/`, which any static host can serve. Preview it with `npm start`.
+To build the static site, run `npm run build`. The finished pages are written to `out/`, which any static host can serve. Preview it with `npm start` (serves `out/` at http://localhost:8123; needs Python).
 
 ## Editing
 
