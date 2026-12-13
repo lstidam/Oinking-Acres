@@ -4,9 +4,13 @@ export const site = {
   taxId: '84-2947410',
   email: 'oinkingacres@gmail.com',
   address: ['8420 North County Road 650 East', 'Brownsburg, IN 46112'],
+  /** Where this site is published; share previews and absolute links resolve against it */
+  url: 'https://lstidam.github.io/Oinking-Acres/',
   officialUrl: 'https://oinkingacres.org/',
   donateUrl: 'https://www.indianapolisgives.org/organization/Oinkingacres',
   patreonUrl: 'https://www.patreon.com/oinkingacres',
+  /** Set to false when the farm reopens: hides the "closed for the season" notices on Home, Visit and Special Events */
+  closedForSeason: true,
   officialEventsUrl: 'https://oinkingacres.org/special-events',
   social: {
     instagram: { label: 'Instagram', href: 'https://www.instagram.com/oinkingacresfarm/' },

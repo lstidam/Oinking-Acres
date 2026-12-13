@@ -24,18 +24,27 @@ Then visit http://localhost:3000.
 
 To build the static site, run `npm run build`. The finished pages are written to `out/`, which any static host can serve. Preview it with `npm start` (serves `out/` at http://localhost:8123; needs Python).
 
+## Publishing
+
+Every push to `main` publishes the site to GitHub Pages (`.github/workflows/deploy.yml`), and it rebuilds once a day so ended events move to "Past events" in the page itself. Every push also runs lint, typecheck, build and the tests (`.github/workflows/ci.yml`).
+
+One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+
 ## Editing
 
-- Pages: `src/app/<page>/page.tsx`
+- Pages: `src/app/<page>/page.tsx`. Each page's banner photo also becomes its share preview (`src/lib/pageMetadata.ts`)
 - Navigation: `src/data/nav.ts`
-- Events (Special Events and Visit pages): `src/data/events.tsx`
-- Footer and contact details: `src/data/site.ts`
-- Styles: Tailwind CSS v4. Theme colors and shared patterns (`wrap`, `section`, `button`, `banner`, `split`, `cards`…) are in `src/app/globals.css`
-- Tests: `npm run test:e2e` (Playwright; first run `npx playwright install chromium`)
+- Events (Special Events and Visit pages): `src/data/events.tsx`, including the short list of earlier events
+- Merch items: `src/data/merch.ts`
+- Contact details, social links, and the "closed for the season" switch (`closedForSeason`): `src/data/site.ts`
+- Photos: `node scripts/add-photo.mjs <image> <name>` (add `--banner` for a page banner) writes resized copies to `public/images/photos/` and prints the entry to paste in
+- Brand pigs: `<Pig kind="pink" />` or `<Pig kind="spotted" />` (`src/components/Pig.tsx`)
+- Styles: Tailwind CSS v4. Theme colors and shared patterns (`wrap`, `section`, `button`, `action-link`, `banner`, `split`, `cards`…) are in `src/app/globals.css`
+- Tests: `npm run test:e2e` (Playwright; first run `npx playwright install chromium`). Includes an axe accessibility scan of every page against WCAG 2.2 A/AA
 
 ## Notes
 
-- Photos load from the original site's image server.
+- Photos, fonts and documents are self-hosted; the site loads nothing from other servers.
 - Donation, ticket and store links go to the sanctuary's official accounts.
-- Store checkout runs on the official Squarespace store and is outside this site.
+- Store checkout runs on the official store and is outside this site.
 - Pages are marked `noindex`, and the footer states this is an unofficial redesign.

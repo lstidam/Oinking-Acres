@@ -47,10 +47,12 @@
     line-height: 1.25;
     text-wrap: balance;
   }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); letter-spacing: -0.01em; }
   h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
   h3 { font-size: 1.2rem; }
   :is(p, ul, dl, address) + :is(h2, h3) { margin-top: 1.6em; }
   p, ul, ol, dl { margin: 0 0 1.1em; }
+  address { font-style: normal; } /* no italic face is loaded (layout.tsx) */
   ul, ol { padding-left: 40px; }
   ul { list-style: disc; }
   ol { list-style: decimal; }
@@ -184,7 +186,7 @@
   & img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 30%; }
   /* white text stays at 4.5:1 or better even over a white photo */
   &::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.56); z-index: 1; }
-  & h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); letter-spacing: -0.01em; }
+  & h1 { margin: 0; } /* size comes from the base h1 style */
   & p { max-width: 36rem; margin: 0.6rem 0 0; font-size: 1.35rem; line-height: 1.45; }
   /* Home hero fills the first screen below the header, within sane bounds on very short or tall screens */
   &.banner-home { min-height: clamp(28rem, 100svh - 8rem, 60rem); }

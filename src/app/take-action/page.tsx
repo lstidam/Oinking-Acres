@@ -1,17 +1,17 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageBanner } from '@/components/PageBanner';
+import type { PhotoSource } from '@/components/Photo';
 import { site } from '@/data/site';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
-  title: 'Take Action',
-  description: 'Ways to donate to Oinking Acres Farm Rescue and Sanctuary.',
-};
+const banner: PhotoSource = { path: '1692725453302-Y874SMF06Q2QPI6Y6N6O', width: 2500, height: 1875, alt: 'A brown donkey with tall ears standing beside a hedge' };
+
+export const metadata = pageMetadata({ title: 'Take Action', description: 'Ways to donate to Oinking Acres Farm Rescue and Sanctuary.', image: banner });
 
 export default function TakeActionPage() {
   return (
     <>
-      <PageBanner title="Take Action" image={{ path: '1692725453302-Y874SMF06Q2QPI6Y6N6O/image-asset.jpeg', width: 2500, height: 1875, alt: 'A brown donkey with tall ears standing beside a hedge' }} />
+      <PageBanner title="Take Action" image={banner} />
       <section className="section">
         <div className="wrap">
           <div className="prose">

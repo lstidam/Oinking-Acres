@@ -1,17 +1,17 @@
-import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
-import { SIZES, SqsImage } from '@/components/SqsImage';
+import { SIZES, Photo, type PhotoSource } from '@/components/Photo';
 import { site } from '@/data/site';
+import { asset } from '@/lib/asset';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
-  title: 'How to Help',
-  description: 'Donate, volunteer, or become a corporate sponsor of Oinking Acres.',
-};
+const banner: PhotoSource = { path: '1568415059523-ICUVVKJLQ6P9X3WE9342', width: 1125, height: 1200, alt: 'A muddy gray pig standing in a puddle beside a wooden fence' };
+
+export const metadata = pageMetadata({ title: 'How to Help', description: 'Donate, volunteer, or become a corporate sponsor of Oinking Acres.', image: banner });
 
 export default function HowToHelpPage() {
   return (
     <>
-      <PageBanner title="How to Help" image={{ path: '1568415059523-ICUVVKJLQ6P9X3WE9342/IMG_9754.jpg', width: 1125, height: 1200, alt: 'A muddy gray pig standing in a puddle beside a wooden fence' }} />
+      <PageBanner title="How to Help" image={banner} />
       <section className="section">
         <div className="wrap">
           <h2>Give</h2>
@@ -73,10 +73,10 @@ export default function HowToHelpPage() {
                 <li>You must be 18 or older.</li>
                 <li>We ask for four shifts a month.</li>
               </ul>
-              <p><a className="action-link" href="https://oinkingacres.org/s/Oinking-Acres-Volunteer-Requirements.docx">Read the volunteer guidelines and FAQ (Word document)</a></p>
+              <p><a className="action-link" href={asset('/files/volunteer-requirements.docx')}>Read the volunteer guidelines and FAQ (Word document)</a></p>
               <a className="button" href="https://form.jotform.com/80356639266162">Apply to volunteer</a>
             </div>
-            <SqsImage path="42d7b869-9a49-437a-afaf-5bc200d138a4/IMG_8196.jpg" sizes={SIZES.half} width={1125} height={1680} alt="A small white pig sitting on wood chips in a barn" />
+            <Photo path="42d7b869-9a49-437a-afaf-5bc200d138a4" sizes={SIZES.half} width={1125} height={1680} alt="A small white pig sitting on wood chips in a barn" />
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { SqsSource } from '@/components/SqsImage';
+import type { PhotoSource } from '@/components/Photo';
 
 export type SiteEvent = {
   title: string;
@@ -9,11 +9,17 @@ export type SiteEvent = {
   shortDates: string;
   /** Suffix after the title in the Visit page list, e.g. ", at Evermore" */
   shortSuffix?: string;
-  poster?: SqsSource;
+  poster?: PhotoSource;
   facts: [label: string, value: ReactNode][];
   details: ReactNode;
   link: { href: string; label: string; button: boolean };
 };
+
+/** Older events shown only as a short line under "Past events", most recent first */
+export const earlierEvents: { dates: string; title: string }[] = [
+  { dates: 'November 27 to 29, 2026', title: 'Thanksgiving Weekend Tours with Tanner, at Evermore' },
+  { dates: 'October 31, 2026', title: 'Hoggy Halloween' },
+];
 
 // Listed soonest first.
 export const events: SiteEvent[] = [
@@ -23,7 +29,7 @@ export const events: SiteEvent[] = [
     shortDates: 'December 5 and 6, 2026',
     shortSuffix: ', at Evermore',
     poster: {
-      path: '1795541182587-Z208R9IY7FYQ203OMCLM/Red+And+Green+Illustrated+Christmas+Dinner+Invitation.png',
+      path: '1795541182587-Z208R9IY7FYQ203OMCLM',
       width: 1429,
       height: 2000,
       alt: 'Event poster: a brown cow wearing a Christmas wreath',
@@ -44,7 +50,7 @@ export const events: SiteEvent[] = [
     ends: '2026-12-13',
     shortDates: 'December 12 and 13, 2026',
     poster: {
-      path: '1793899766269-7HKAL5WUFKWHWWX0OO03/Red+and+White+Watercolor+Christmas+Market+Flyer.png',
+      path: '1793899766269-7HKAL5WUFKWHWWX0OO03',
       width: 1545,
       height: 1999,
       alt: 'Event poster: a pink pig framed by a red ribbon and evergreen sprigs',

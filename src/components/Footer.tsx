@@ -1,9 +1,14 @@
+import { Pig } from '@/components/Pig';
 import { SocialIcon } from '@/components/SocialIcon';
 import { site } from '@/data/site';
 
 export function Footer() {
   return (
-    <footer className="bg-ink pt-12 pb-8 text-[1.15rem] text-white [&_a]:text-white [&_a]:decoration-teal-bright [&_a:hover]:text-teal-bright [&_h2]:text-[1.1rem]">
+    <footer className="relative mt-20 bg-ink pt-12 pb-8 text-[1.15rem] text-white [&_a]:text-white [&_a]:decoration-teal-bright [&_a:hover]:text-teal-bright [&_h2]:text-[1.1rem]">
+      {/* The pig peeks over the footer edge, as on the farm's own cards */}
+      <div className="wrap relative">
+        <Pig kind="pink" className="absolute right-0 bottom-full w-28 sm:w-36" />
+      </div>
       <div className="wrap">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-x-12 gap-y-8">
           <div>
@@ -16,7 +21,7 @@ export function Footer() {
           </div>
           <div>
             <h2>Find us</h2>
-            <address className="not-italic">
+            <address>
               {site.address[0]}
               <br />
               {site.address[1]}

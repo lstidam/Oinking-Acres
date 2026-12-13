@@ -1,17 +1,16 @@
-import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
-import { SIZES, SqsImage } from '@/components/SqsImage';
+import { SIZES, Photo, type PhotoSource } from '@/components/Photo';
 import { site } from '@/data/site';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
-  title: 'Evermore',
-  description: 'Evermore is a 78-acre expansion of Oinking Acres in Lizton, Indiana, for big pigs and large farm animals.',
-};
+const banner: PhotoSource = { path: '1781639758899-KA5H3F27M9UBZSWL2UW1', width: 2500, height: 1664, alt: 'A black and white spotted pig walking at the edge of a wood' };
+
+export const metadata = pageMetadata({ title: 'Evermore', description: 'Evermore is a 78-acre expansion of Oinking Acres in Lizton, Indiana, for big pigs and large farm animals.', image: banner });
 
 export default function EvermorePage() {
   return (
     <>
-      <PageBanner title="Evermore" image={{ path: '1781639758899-KA5H3F27M9UBZSWL2UW1/unsplash-image-RTwXZuKcOtA.jpg', width: 2500, height: 1664, alt: 'A black and white spotted pig walking at the edge of a wood' }}>
+      <PageBanner title="Evermore" image={banner}>
         <p>The next chapter of Oinking Acres, and a home for the ones that got away.</p>
       </PageBanner>
       <section className="section">
@@ -24,7 +23,7 @@ export default function EvermorePage() {
         <p>Oinking Acres began with potbellied pigs, who often lose their homes because people underestimate the commitment. Then Theo and Rogue arrived. They showed us what large-breed pigs face: most are killed at five to six months old, and only a handful of places nationwide can take them in.</p>
         <p>Theo, Rogue, Rebel, Ripley, Riot, and Reign will be Evermore’s founding family of pigs.</p>
             </div>
-            <SqsImage path="1781639945955-VHI989Y2JQQ6RJ6EM7L1/unsplash-image-nG_Y_TG3O-w.jpg" sizes={SIZES.half} width={2500} height={1667} alt="A pink pig grazing on a grassy hillside" />
+            <Photo path="1781639945955-VHI989Y2JQQ6RJ6EM7L1" sizes={SIZES.half} width={2500} height={1667} alt="A pink pig grazing on a grassy hillside" />
           </div>
         </div>
       </section>

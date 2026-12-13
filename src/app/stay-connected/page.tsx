@@ -1,18 +1,17 @@
-import type { Metadata } from 'next';
 import { PageBanner } from '@/components/PageBanner';
 import { SocialIcon } from '@/components/SocialIcon';
-import { SIZES, SqsImage } from '@/components/SqsImage';
+import { SIZES, Photo, type PhotoSource } from '@/components/Photo';
 import { site } from '@/data/site';
+import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = {
-  title: 'Stay Connected',
-  description: 'Follow Oinking Acres on Instagram, Facebook, and YouTube.',
-};
+const banner: PhotoSource = { path: '1544989103885-IRAEFWHYBLH1IVD1Z06D', width: 2500, height: 1875, alt: 'A white piglet with black spots standing in straw' };
+
+export const metadata = pageMetadata({ title: 'Stay Connected', description: 'Follow Oinking Acres on Instagram, Facebook, and YouTube.', image: banner });
 
 export default function StayConnectedPage() {
   return (
     <>
-      <PageBanner title="Stay Connected" image={{ path: '1544989103885-IRAEFWHYBLH1IVD1Z06D/IMG_2882.jpg', width: 2500, height: 1875, alt: 'A white piglet with black spots standing in straw' }} />
+      <PageBanner title="Stay Connected" image={banner} />
       <section className="section">
         <div className="wrap">
           <div className="split">
@@ -43,7 +42,7 @@ export default function StayConnectedPage() {
             </li>
           </ul>
             </div>
-            <SqsImage path="1621739342494-8DJFXJ2J2FKVFKWNLDV6/IMG-8440.jpg" sizes={SIZES.half} width={1125} height={1447} alt="A black and white pig lying at the base of a tree" />
+            <Photo path="1621739342494-8DJFXJ2J2FKVFKWNLDV6" sizes={SIZES.half} width={1125} height={1447} alt="A black and white pig lying at the base of a tree" />
           </div>
         </div>
       </section>
