@@ -27,7 +27,7 @@ function EventArticle({ event, today }: { event: SiteEvent; today: string }) {
       {event.poster ? <Photo {...event.poster} sizes="20rem" /> : <div></div>}
       <div>
         <h3>{event.title}</h3>
-        {event.ends === today && <p className="-mt-[0.2rem] mb-[0.9rem] inline-block rounded-2xl bg-rose-deep px-[0.7rem] py-[0.2rem] font-sans text-[0.95rem] font-semibold text-white">Last day: today</p>}
+        {event.ends === today && <p className="-mt-[0.2rem] mb-[0.9rem] inline-block rounded-pill bg-teal-deep px-[0.7rem] py-[0.2rem] font-sans text-[0.95rem] font-semibold text-white">Last day: today</p>}
         <dl className="facts">
           {event.facts.map(([label, value]) => (
             <Fragment key={label}>

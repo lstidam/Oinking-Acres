@@ -15,10 +15,10 @@ export default function HomePage() {
     <>
       <PageBanner home title="Rescue. Educate. Advocate." image={banner}>
         <p>Lifetime sanctuary for farm animals in Brownsburg, Indiana.</p>
-        <div className="button-row"><a className="button button-blush" href={site.donateUrl}>Donate today</a></div>
+        <div className="button-row"><a className="button" href={site.donateUrl}>Donate today</a></div>
       </PageBanner>
       {site.closedForSeason && (
-        <div className="bg-ink font-sans text-[0.95rem] font-medium text-white [&_a]:text-blush [&_p]:m-0 [&_p]:py-[0.65rem]"><div className="wrap"><p><SeasonNotice /></p></div></div>
+        <div className="bg-teal-deep font-sans text-[0.95rem] font-medium text-white [&_a]:text-pig [&_p]:m-0 [&_p]:py-[0.65rem]"><div className="wrap"><p><SeasonNotice /></p></div></div>
       )}
 
       <section className="section">
@@ -53,7 +53,7 @@ export default function HomePage() {
           <div className="split">
             <PigCard title="Take action">
               <p>We run entirely on donations. Give once, join monthly, or send something from our wish list.</p>
-              <Link className="button button-blush" href="/take-action/">Find a way to give</Link>
+              <Link className="button" href="/take-action/">Find a way to give</Link>
             </PigCard>
             <Photo path="1692408096925-8WB8BCFA566ZU32JGPSO" sizes={SIZES.half} width={2500} height={1667} alt="Two brown and white goats side by side, one with its nose in the air" />
           </div>
