@@ -12,7 +12,7 @@ import { site } from '@/data/site';
 
 // Top-level nav entry; .nav-link is also the hook the outside-click handler looks for
 const navLink =
-  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 border-b-3 border-transparent bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline hover:border-teal hover:text-teal motion-safe:transition-colors motion-safe:duration-150 [&[aria-current]]:border-teal [&[aria-current]]:text-teal forced-colors:[&[aria-current]]:underline nav:max-[66em]:px-2 max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2';
+  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline motion-safe:transition-colors motion-safe:duration-150 forced-colors:[&[aria-current]]:underline nav:rounded-pill nav:hover:bg-blush nav:aria-expanded:rounded-b-none nav:aria-expanded:bg-blush nav:[&[aria-current]]:bg-pig max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2 max-nav:hover:text-green max-nav:[&[aria-current]]:text-green';
 
 export function Header() {
   const pathname = usePathname();
@@ -61,9 +61,9 @@ export function Header() {
   };
 
   return (
-    <header className="relative z-10 border-b border-rule bg-cream" ref={headerRef} onKeyDown={onKeyDown}>
+    <header className="relative z-10 border-b border-rule bg-cream nav:sticky nav:top-0 nav:bg-cream/85 nav:backdrop-blur-md" ref={headerRef} onKeyDown={onKeyDown}>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 sm:gap-x-6">
-        <Link className="flex items-center gap-2 py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-teal hover:underline sm:gap-3" href="/">
+        <Link className="flex items-center gap-2 py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-green hover:underline sm:gap-3" href="/">
           <Pig kind="pink" loading="eager" className="w-11 flex-none max-[22.5em]:hidden sm:w-14" /* hidden on the narrowest phones so the Menu button stays on the first row */ />
           <span>
             Oinking Acres <span className="block text-[0.8rem] font-medium text-mud sm:text-[0.85rem]">Farm Rescue &amp; Sanctuary</span>
@@ -83,7 +83,7 @@ export function Header() {
           Menu
         </button>
         <nav
-          className="max-nav:w-full nav:max-[66em]:-ml-2 js:max-nav:peer-aria-[expanded=false]:hidden"
+          className="max-nav:w-full js:max-nav:peer-aria-[expanded=false]:hidden"
           id="site-nav"
           aria-label="Main"
           // Choosing a link closes everything right away, even for the current page or a slow page load
@@ -92,7 +92,7 @@ export function Header() {
             setOpenSubmenu(null);
             setMenuOpen(false);
           }}>
-          <ul className="m-0 flex list-none flex-wrap items-center gap-[0.15rem] p-0 *:mt-0 nav:max-[66em]:gap-0 max-nav:block max-nav:py-2">
+          <ul className="m-0 flex list-none flex-wrap items-center gap-1 p-0 *:mt-0 max-nav:block max-nav:py-2">
             {nav.map((entry) =>
               isMenu(entry) ? (
                 <li className="nav-item relative" key={entry.id}>
@@ -106,11 +106,11 @@ export function Header() {
                   >
                     {entry.label}
                   </button>
-                  <ul className="m-0 list-none p-0 *:mt-0 max-nav:pl-3 js:hidden js:peer-aria-expanded:block js:nav:absolute js:nav:top-[calc(100%+0.25rem)] js:nav:left-0 js:nav:w-68 js:nav:js:nav:rounded-card js:nav:overflow-hidden js:nav:border js:nav:border-line js:nav:bg-white js:nav:py-[0.4rem] js:nav:shadow-[0_8px_24px_rgb(0_0_0/0.16)]" id={entry.id}>
+                  <ul className="m-0 list-none p-0 *:mt-0 max-nav:pl-3 js:hidden js:peer-aria-expanded:block js:nav:absolute js:nav:top-full js:nav:left-0 js:nav:w-68 js:nav:overflow-hidden js:nav:rounded-card js:nav:rounded-tl-none js:nav:bg-blush js:nav:py-[0.4rem] js:nav:shadow-[0_12px_24px_-8px_rgb(43_29_26/0.25)]" id={entry.id}>
                     {entry.items.map((item) => (
                       <li key={item.href}>
                         <Link
-                          className="block min-h-11 px-4 py-[0.6rem] font-sans text-base leading-[1.45] font-medium text-ink no-underline hover:bg-blush hover:text-teal-deep hover:underline focus-visible:relative motion-safe:transition-colors motion-safe:duration-150 aria-[current=page]:font-bold aria-[current=page]:text-teal aria-[current=page]:not-focus-visible:shadow-[inset_4px_0_0_var(--color-teal)] forced-colors:aria-[current=page]:underline"
+                          className="block min-h-11 px-4 py-[0.6rem] font-sans text-base leading-[1.45] font-medium text-ink no-underline hover:bg-cream hover:text-moss hover:underline focus-visible:relative motion-safe:transition-colors motion-safe:duration-150 aria-[current=page]:font-bold aria-[current=page]:text-green aria-[current=page]:not-focus-visible:shadow-[inset_4px_0_0_var(--color-green)] forced-colors:aria-[current=page]:underline"
                           href={item.href}
                           aria-current={isCurrent(item.href) ? 'page' : undefined}>
                           {item.label}
@@ -127,8 +127,8 @@ export function Header() {
                 </li>
               ),
             )}
-            <li className="ml-2 max-nav:mt-5 max-nav:mb-2 max-nav:ml-0">
-              <a className="button nav:max-[66em]:px-[1.1rem]" href={site.donateUrl}>
+            <li className="ml-3 max-nav:mt-5 max-nav:mb-2 max-nav:ml-0">
+              <a className="button" href={site.donateUrl}>
                 Donate
               </a>
             </li>

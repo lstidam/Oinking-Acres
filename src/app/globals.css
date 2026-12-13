@@ -15,8 +15,8 @@
 
 @theme {
   /* Width where the full nav fits on one row beside the logo; below it the Menu button takes over */
-  --breakpoint-nav: 60em;
-  /* Brand palette (lilla's palette, docs: Oinking Acres color palette): pig pinks and pasture teals on oat cream, one warm barn ink */
+  --breakpoint-nav: 72em; /* measured: logo, seven links and Donate fit on one row from here */
+  /* Brand palette (lilla's palette, docs: Oinking Acres color palette): pig pinks and pasture greens on oat cream, one warm barn ink */
   --color-cream: #fff8f1; /* Oat Cream: page background */
   --color-ink: #2b1d1a; /* Barn Ink: text, outlines, footer; 15.4:1 on cream */
   --color-mud: #5c4a44; /* Muddy Brown: secondary text; 7.9:1 on cream */
@@ -25,12 +25,12 @@
   --color-snout: #f4a7b9; /* Snout Pink: decorative only */
   --color-blush: #fce3e8; /* Blush: tinted sections; ink on it 13.4:1 */
   --color-berry: #8c1f45; /* Ribbon Berry: eyebrows, accents, date stamps; 8.3:1 on cream */
-  --color-teal-brand: #36b3a8; /* Sanctuary Teal: shapes only, never text on cream (2.4:1) */
-  --color-teal: #0b6b63; /* Pasture Teal: buttons and links; white on it 6.4:1, 6.0:1 on cream */
-  --color-teal-deep: #084c46; /* Deep Pasture: notice bar, hover; white on it 9.8:1 */
+  --color-meadow: #9cb86b; /* Meadow: barn backdrop, card shadows; shapes only */
+  --color-green: #4a6b2a; /* Pasture Green: buttons and links; white on it 6.1:1, 5.8:1 on cream, 5.0:1 on blush */
+  --color-moss: #2e4620; /* Deep Moss: notice bar, stats band, button hover; white on it 10.4:1 */
   --color-line: #7d6b65; /* control borders, 4.6:1 on cream */
   --color-rule: #eadbd3; /* decorative dividers only */
-  /* Two shapes only: pills for anything you press, one card radius for every surface and photo inside the page grid. Full-bleed bands (banner, notice bar, footer) stay square */
+  /* Two shapes only: pills for anything you press, one card radius for every surface and photo (the home hero too). Page banners and the footer stay square */
   --radius-pill: 9999px;
   --radius-card: 1.25rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out for press feedback */
@@ -39,6 +39,8 @@
 /* ---------- Element defaults (Preflight resets these, so they are restored here) ---------- */
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
+  /* The header is sticky on wide screens: keep focused and jumped-to content out from under it (WCAG 2.4.11) */
+  @media (min-width: 72em) { html { scroll-padding-top: 6.5rem; } }
 
   body {
     color: var(--color-ink);
@@ -71,10 +73,10 @@
   @media (forced-colors: active) { main ul:not([class]) { list-style-image: none; } }
 
   /* Underline at half strength in the link's own color: still marks the link (WCAG 1.4.1) without shouting */
-  a { color: var(--color-teal); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; }
+  a { color: var(--color-green); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; }
   /* hover only where a real pointer can hover, so taps on phones don't leave links stuck in hover */
   @media (hover: hover) {
-    a:hover { color: var(--color-teal-deep); text-decoration-color: currentColor; text-decoration-thickness: 0.12em; }
+    a:hover { color: var(--color-moss); text-decoration-color: currentColor; text-decoration-thickness: 0.12em; }
   }
 
   /* Two-tone focus ring: visible on white, rose, photos and the dark footer */
@@ -127,9 +129,9 @@
   display: inline-block;
   min-height: 2.75rem;
   padding: 0.7rem 1.6rem;
-  background: var(--color-teal);
+  background: var(--color-green);
   color: #fff;
-  border: 2px solid var(--color-teal);
+  border: 2px solid var(--color-green);
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -138,7 +140,7 @@
   text-align: center;
   text-decoration: none;
   @media (hover: hover) {
-    &:hover { background: var(--color-teal-deep); border-color: var(--color-teal-deep); color: #fff; text-decoration: underline; }
+    &:hover { background: var(--color-moss); border-color: var(--color-moss); color: #fff; text-decoration: underline; }
   }
   @media (prefers-reduced-motion: no-preference) {
     transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.16s var(--ease-out);
@@ -198,6 +200,11 @@
 }
 
 /* ---------- Photo banner with page title ---------- */
+@keyframes hero-bevel {
+  from { clip-path: inset(0 round var(--radius-card) var(--radius-card) 0 0); }
+  to { clip-path: inset(0 round var(--radius-card)); }
+}
+
 @utility banner {
   position: relative;
   display: grid;
@@ -211,10 +218,16 @@
   & p { max-width: 36rem; margin: 0.6rem 0 0; font-size: 1.35rem; line-height: 1.45; }
   /* Home hero fills the first screen below the header, within sane bounds on very short or tall screens.
      An even Pig Pink frost over the whole photo replaces the dark wash; alpha and blur keep Barn Ink text above 4.5:1 (measured) */
-  &.banner-home { min-height: clamp(28rem, 100svh - 8rem, 60rem); }
-  &.banner-home::after { background: rgb(247 198 207 / var(--frost, 0.66)); backdrop-filter: blur(3px); }
+  &.banner-home { z-index: 1; min-height: clamp(28rem, 100svh - 8rem, 60rem); clip-path: inset(0 round var(--radius-card)); }
+  /* Top corners are bevelled at rest; the bottom ones bevel in as you scroll (static all-round where unsupported or with reduced motion) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      &.banner-home { animation: hero-bevel linear both; animation-timeline: scroll(root); animation-range: 0 40svh; }
+    }
+  }
+  &.banner-home::after { background: rgb(247 198 207 / var(--frost, 0.7)); }
   @media (prefers-reduced-transparency: reduce) { &.banner-home::after { --frost: 0.9; } }
-  &.banner-home .banner-text { color: var(--color-ink); }
+  &.banner-home .banner-text { color: var(--color-ink); & a:not(.button) { color: inherit; } } /* link colours are not checked against the frosted photo; ink is */
   &.banner-home h1 { font-size: clamp(2.3rem, 1.3rem + 4.6vw, 4.75rem); line-height: 1.08; letter-spacing: -0.02em; }
 }
 

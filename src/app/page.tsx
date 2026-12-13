@@ -18,7 +18,7 @@ export default function HomePage() {
         <div className="button-row"><a className="button" href={site.donateUrl}>Donate today</a></div>
       </PageBanner>
       {site.closedForSeason && (
-        <div className="bg-teal-deep font-sans text-[0.95rem] font-medium text-white [&_a]:text-pig [&_p]:m-0 [&_p]:py-[0.65rem]"><div className="wrap"><p><SeasonNotice /></p></div></div>
+        <div className="-mt-(--radius-card) bg-moss pt-(--radius-card) font-sans text-[0.95rem] font-medium text-white [&_a]:text-pig [&_p]:m-0 [&_p]:py-[0.65rem]" /* tucks under the hero so its bevelled corners sit on the band */><div className="wrap"><p><SeasonNotice /></p></div></div>
       )}
 
       <section className="section">
