@@ -196,16 +196,24 @@
 
 /* A section that fills the screen below the header, content centered vertically (home page) */
 @utility section-screen {
+  --fill: calc(100svh - 5.25rem - 2 * clamp(2.75rem, 2rem + 3vw, 4.75rem)); /* screen minus header and section padding */
   display: grid;
   align-content: center;
   min-height: calc(100svh - 5.25rem);
+  /* Wide screens: a photo-and-text row grows to fill the screen; the photo takes the full height, the text centers beside it */
+  @media (min-width: 48em) {
+    & .split { min-height: var(--fill); align-items: stretch; }
+    & .split > img { height: 100%; max-height: none; }
+    & .split > div:not(.pig-card) { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  }
 }
 
 /* Floating round arrow that jumps to the next home section; flips up at the end (Back to top) */
 @utility next-section {
   position: fixed;
-  right: clamp(1.25rem, 2.5vw, 3rem);
-  bottom: clamp(1.25rem, 2.5vw, 2rem);
+  left: 50%;
+  bottom: clamp(1.75rem, 7svh, 4rem);
+  translate: -50% 0;
   z-index: 20;
   display: grid;
   place-items: center;
