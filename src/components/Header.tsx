@@ -11,7 +11,7 @@ import { site } from '@/data/site';
 
 // Top-level nav entry; .nav-link is also the hook the outside-click handler looks for
 const navLink =
-  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 border-b-3 border-transparent bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline hover:border-teal hover:text-teal motion-safe:transition-colors motion-safe:duration-150 [&[aria-current]]:border-teal [&[aria-current]]:text-teal forced-colors:[&[aria-current]]:underline nav:max-[66em]:px-2 max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2';
+  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 border-b-3 border-transparent bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline hover:border-rose hover:text-rose motion-safe:transition-colors motion-safe:duration-150 [&[aria-current]]:border-rose [&[aria-current]]:text-rose forced-colors:[&[aria-current]]:underline nav:max-[66em]:px-2 max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2';
 
 export function Header() {
   const pathname = usePathname();
@@ -62,7 +62,7 @@ export function Header() {
   return (
     <header className="relative z-10 border-b border-rule bg-white" ref={headerRef} onKeyDown={onKeyDown}>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 sm:gap-x-6">
-        <Link className="inline-block py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-teal hover:underline" href="/">
+        <Link className="inline-block py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-rose hover:underline" href="/">
           Oinking Acres <span className="block text-[0.8rem] font-medium text-ink-soft sm:text-[0.85rem]">Farm Rescue &amp; Sanctuary</span>
         </Link>
         <button
@@ -106,7 +106,7 @@ export function Header() {
                     {entry.items.map((item) => (
                       <li key={item.href}>
                         <Link
-                          className="block min-h-11 px-4 py-[0.6rem] font-sans text-base leading-[1.45] font-medium text-ink no-underline hover:bg-tint hover:text-teal-deep hover:underline focus-visible:relative motion-safe:transition-colors motion-safe:duration-150 aria-[current=page]:font-bold aria-[current=page]:text-teal aria-[current=page]:not-focus-visible:shadow-[inset_4px_0_0_var(--color-teal)] forced-colors:aria-[current=page]:underline"
+                          className="block min-h-11 px-4 py-[0.6rem] font-sans text-base leading-[1.45] font-medium text-ink no-underline hover:bg-blush-tint hover:text-rose-deep hover:underline focus-visible:relative motion-safe:transition-colors motion-safe:duration-150 aria-[current=page]:font-bold aria-[current=page]:text-rose aria-[current=page]:not-focus-visible:shadow-[inset_4px_0_0_var(--color-rose)] forced-colors:aria-[current=page]:underline"
                           href={item.href}
                           aria-current={isCurrent(item.href) ? 'page' : undefined}>
                           {item.label}

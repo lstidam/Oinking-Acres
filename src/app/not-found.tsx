@@ -1,23 +1,20 @@
 import Link from 'next/link';
-import { Pig } from '@/components/Pig';
+import { PigCard } from '@/components/PigCard';
 
 export const metadata = { title: 'Page not found' };
 
 export default function NotFound() {
   return (
     <section className="section">
-      <div className="wrap grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="prose">
-          <h1>We can’t find that page</h1>
+      <div className="wrap max-w-2xl">
+        <PigCard pig="spotted" title="We can’t find that page" headingLevel="h1">
           <p>It may have moved when the site was redesigned. These pages are a good place to start:</p>
-          <ul>
-            <li><Link href="/">Home</Link></li>
-            <li><Link href="/visit/">Plan your visit</Link></li>
-            <li><Link href="/special-events/">Special events</Link></li>
-            <li><Link href="/contact/">Contact us</Link></li>
-          </ul>
-        </div>
-        <Pig kind="spotted" className="w-48 justify-self-center md:w-72" />
+          <div className="button-row justify-center">
+            <Link className="button button-blush" href="/">Home</Link>
+            <Link className="button button-blush" href="/visit/">Plan your visit</Link>
+            <Link className="button button-blush" href="/contact/">Contact us</Link>
+          </div>
+        </PigCard>
       </div>
     </section>
   );

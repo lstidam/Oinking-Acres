@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PageBanner } from '@/components/PageBanner';
+import { PigCard } from '@/components/PigCard';
 import { SeasonNotice } from '@/components/SeasonNotice';
 import { SIZES, Photo, type PhotoSource } from '@/components/Photo';
 import { site } from '@/data/site';
@@ -14,10 +15,10 @@ export default function HomePage() {
     <>
       <PageBanner home title="Rescue. Educate. Advocate." image={banner}>
         <p>Lifetime sanctuary for farm animals in Brownsburg, Indiana.</p>
-        <div className="button-row"><a className="button" href={site.donateUrl}>Donate today</a></div>
+        <div className="button-row"><a className="button button-blush" href={site.donateUrl}>Donate today</a></div>
       </PageBanner>
       {site.closedForSeason && (
-        <div className="bg-teal-deep font-sans text-[0.95rem] font-medium text-white [&_a]:text-white [&_p]:m-0 [&_p]:py-[0.65rem]"><div className="wrap"><p><SeasonNotice /></p></div></div>
+        <div className="bg-ink font-sans text-[0.95rem] font-medium text-white [&_a]:text-blush [&_p]:m-0 [&_p]:py-[0.65rem]"><div className="wrap"><p><SeasonNotice /></p></div></div>
       )}
 
       <section className="section">
@@ -40,7 +41,7 @@ export default function HomePage() {
             <Photo path="1692408004252-2CKSQO5U69OM9PZWE8N7" sizes={SIZES.half} width={2500} height={1875} alt="A brown donkey with tall ears standing beside a hedge" />
             <div>
               <h2>About the farm</h2>
-        <p>Read about our mission, how the farm grew, and what our rescue work has achieved since 2017.</p>
+              <p>Read about our mission, how the farm grew, and what our rescue work has achieved since 2017.</p>
               <Link className="button" href="/what-we-do/">See what we do</Link>
             </div>
           </div>
@@ -50,11 +51,10 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="split">
-            <div>
-              <h2>Take action</h2>
-        <p>We run entirely on donations. Give once, join monthly, or send something from our wish list.</p>
-              <Link className="button" href="/take-action/">Find a way to give</Link>
-            </div>
+            <PigCard title="Take action">
+              <p>We run entirely on donations. Give once, join monthly, or send something from our wish list.</p>
+              <Link className="button button-blush" href="/take-action/">Find a way to give</Link>
+            </PigCard>
             <Photo path="1692408096925-8WB8BCFA566ZU32JGPSO" sizes={SIZES.half} width={2500} height={1667} alt="Two brown and white goats side by side, one with its nose in the air" />
           </div>
         </div>

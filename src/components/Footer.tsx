@@ -4,7 +4,7 @@ import { site } from '@/data/site';
 
 export function Footer() {
   return (
-    <footer className="relative mt-20 bg-ink pt-12 pb-8 text-[1.15rem] text-white [&_a]:text-white [&_a]:decoration-teal-bright [&_a:hover]:text-teal-bright [&_h2]:text-[1.1rem]">
+    <footer className="relative mt-20 bg-ink pt-12 pb-8 text-[1.15rem] text-white [&_a]:text-white [&_a]:decoration-blush [&_a:hover]:text-blush [&_h2]:text-[1.1rem]">
       {/* The pig peeks over the footer edge, as on the farm's own cards */}
       <div className="wrap relative">
         <Pig kind="pink" className="absolute right-0 bottom-full w-28 sm:w-36" />
@@ -35,7 +35,7 @@ export function Footer() {
               {Object.entries(site.social).map(([network, { label, href }]) => (
                 <li key={network}>
                   <a
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 px-4 font-sans text-base font-semibold no-underline hover:border-teal-bright hover:bg-white/10 motion-safe:transition-colors motion-safe:duration-150"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 px-4 font-sans text-base font-semibold no-underline hover:border-blush hover:bg-white/10 motion-safe:transition-colors motion-safe:duration-150"
                     href={href}>
                     <SocialIcon network={network as keyof typeof site.social} />
                     {label}
