@@ -105,7 +105,10 @@ test('the logo closes the small-screen menu and returns to the top, even on the 
   await page.mouse.click((menuBox?.x ?? 0) + (menuBox?.width ?? 0) / 2, (menuBox?.y ?? 0) + (menuBox?.height ?? 0) / 2);
   await expect(page.locator('#site-nav')).toBeVisible();
 
-  await page.getByRole('link', { name: /Oinking Acres/ }).first().click();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  // By coordinates too, so the test, not Playwright's scroll-into-view, proves the jump to the top
+  const logoBox = await page.getByRole('link', { name: /Oinking Acres/ }).first().boundingBox();
+  await page.mouse.click((logoBox?.x ?? 0) + 20, (logoBox?.y ?? 0) + (logoBox?.height ?? 0) / 2);
   await expect(page.locator('#site-nav')).toBeHidden();
   await expect(page.locator('main')).toHaveJSProperty('inert', false);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
