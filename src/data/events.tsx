@@ -74,6 +74,12 @@ export const events: SiteEvent[] = [
     title: 'Piglet Yoga',
     ends: '2026-12-19',
     shortDates: 'December 19, 2026',
+    poster: {
+      path: '1796695111189-B980OJNJYG9Y3WVM9DDF',
+      width: 1429,
+      height: 2000,
+      alt: 'Event poster: two watercolor piglets facing each other inside a green ribbon frame on gingham',
+    },
     facts: [
       ['Date', <><time dateTime="2026-12-19">Saturday, December 19, 2026</time></>],
       ['Time', '10 to 11 a.m.'],
@@ -92,6 +98,12 @@ export const events: SiteEvent[] = [
     title: 'Piglets and Pilates',
     ends: '2027-01-09',
     shortDates: 'January 9, 2027',
+    poster: {
+      path: '1796958264745-VBXFCPZTP0EEPVL715EM',
+      width: 1500,
+      height: 1941,
+      alt: 'Event poster: two sketched piglets nose to nose on a cream panel framed by red and pink stripes',
+    },
     facts: [
       ['Date', <><time dateTime="2027-01-09">Saturday, January 9, 2027</time></>],
       ['Time', '10 to 11 a.m.'],
