@@ -71,6 +71,42 @@ export const events: SiteEvent[] = [
     link: { href: 'https://www.tickettailor.com/events/oinkingacres/2516273', label: 'Buy Bring a Pig a Present tickets', button: true },
   },
   {
+    title: 'Piglet Yoga',
+    ends: '2026-12-19',
+    shortDates: 'December 19, 2026',
+    facts: [
+      ['Date', <><time dateTime="2026-12-19">Saturday, December 19, 2026</time></>],
+      ['Time', '10 to 11 a.m.'],
+      ['Place', 'The barn loft at Oinking Acres, Brownsburg, Indiana'],
+      ['Cost', '$25 per person, children included, bought in advance'],
+    ],
+    details: (
+      <>
+        <p>A beginners yoga class led by Chris Oz, with our piglets Earl and Elmer joining in. Bring your own mat. Afterward you can shop for merch, buy vegan snacks, and visit the Kitty Cuddle Cottage to meet kittens looking for homes ($5 donation per person, best for ages 8 and up).</p>
+        <p><strong>Access:</strong> the loft is up a flight of stairs, with no elevator or ramp. It isn’t heated, but heaters will be running. Tickets cannot be refunded or transferred.</p>
+      </>
+    ),
+    link: { href: 'https://www.tickettailor.com/events/oinkingacres/2574401', label: 'Buy Piglet Yoga tickets', button: true },
+  },
+  {
+    title: 'Piglets and Pilates',
+    ends: '2027-01-09',
+    shortDates: 'January 9, 2027',
+    facts: [
+      ['Date', <><time dateTime="2027-01-09">Saturday, January 9, 2027</time></>],
+      ['Time', '10 to 11 a.m.'],
+      ['Place', 'The barn loft at Oinking Acres, Brownsburg, Indiana'],
+      ['Cost', '$25 per person, children included, bought in advance'],
+    ],
+    details: (
+      <>
+        <p>Our first Piglets and Pilates: a beginners mat Pilates class led by Clara, with piglets Earl and Elmer. Bring your own mat. Afterward you can shop for merch, buy vegan snacks, and visit the Kitty Cuddle Cottage ($5 donation per person, best for ages 8 and up).</p>
+        <p><strong>Access:</strong> the loft is up a flight of stairs, with no elevator or ramp. It isn’t heated, but heaters will be running. Tickets cannot be refunded or transferred.</p>
+      </>
+    ),
+    link: { href: 'https://buytickets.at/oinkingacres/2580509', label: 'Buy Piglets and Pilates tickets', button: true },
+  },
+  {
     title: 'Valenswine Party',
     ends: '2027-02-14',
     shortDates: 'February 13 and 14, 2027',
