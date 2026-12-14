@@ -1,6 +1,6 @@
 'use client';
 
-// Navigation bar: submenus that open on click or hover, and a small-screen Menu button.
+// Navigation bar: submenus that open on click or hover, and a small-screen Menu button that opens a full-screen panel.
 // Uses the W3C "disclosure navigation" pattern, so Tab and Enter/Space work as usual,
 // and Escape closes whatever is open and returns focus to its button.
 import Link from 'next/link';
@@ -12,7 +12,7 @@ import { site } from '@/data/site';
 
 // Top-level nav entry; .nav-link is also the hook the outside-click handler looks for
 const navLink =
-  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline motion-safe:transition-colors motion-safe:duration-150 forced-colors:[&[aria-current]]:underline [&[aria-current]]:underline [&[aria-current]]:decoration-green [&[aria-current]]:decoration-3 [&[aria-current]]:underline-offset-[0.3em] nav:rounded-pill nav:hover:bg-blush nav:aria-expanded:rounded-t-[1.375rem] nav:aria-expanded:rounded-b-none nav:aria-expanded:bg-blush! nav:[&[aria-current]]:bg-pig max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2 max-nav:hover:text-green max-nav:[&[aria-current]]:text-green';
+  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline motion-safe:transition-colors motion-safe:duration-150 forced-colors:[&[aria-current]]:underline [&[aria-current]]:underline [&[aria-current]]:decoration-green [&[aria-current]]:decoration-3 [&[aria-current]]:underline-offset-[0.3em] nav:rounded-pill nav:hover:bg-blush nav:aria-expanded:rounded-t-[1.375rem] nav:aria-expanded:rounded-b-none nav:aria-expanded:bg-blush! nav:[&[aria-current]]:bg-pig max-nav:min-h-12 max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2 max-nav:text-lg max-nav:hover:text-green max-nav:[&[aria-current]]:text-green';
 
 export function Header() {
   const pathname = usePathname();
@@ -57,7 +57,7 @@ export function Header() {
 
   // Mouse users on the desktop bar also get open-on-hover
   const closeTimer = useRef<number | undefined>(undefined);
-  const hoverBar = () => window.matchMedia('(hover: hover) and (min-width: 60em)').matches;
+  const hoverBar = () => window.matchMedia('(hover: hover) and (min-width: 72em)') /* = --breakpoint-nav */.matches;
   const hoverOpen = (id: string) => {
     if (!hoverBar()) return;
     window.clearTimeout(closeTimer.current);
@@ -68,6 +68,28 @@ export function Header() {
     if (!hoverBar()) return;
     closeTimer.current = window.setTimeout(() => setOpenSubmenu((open) => (open === id ? null : open)), 300);
   };
+
+  // Below the nav breakpoint the open menu covers the page: lock the page's scroll and keep
+  // focus and screen readers out of the page behind it; widening past the breakpoint closes it
+  useEffect(() => {
+    if (!menuOpen) return;
+    const narrow = window.matchMedia('(max-width: 71.99em)');
+    if (!narrow.matches) return;
+    const behind = document.querySelectorAll<HTMLElement>('main, footer');
+    document.documentElement.style.overflow = 'hidden';
+    behind.forEach((el) => (el.inert = true));
+    const closeWhenWide = () => {
+      if (narrow.matches) return;
+      setMenuOpen(false);
+      setOpenSubmenu(null);
+    };
+    narrow.addEventListener('change', closeWhenWide);
+    return () => {
+      document.documentElement.style.overflow = '';
+      behind.forEach((el) => (el.inert = false));
+      narrow.removeEventListener('change', closeWhenWide);
+    };
+  }, [menuOpen]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key !== 'Escape') return;
@@ -81,7 +103,7 @@ export function Header() {
   };
 
   return (
-    <header className="bevel-below relative z-10 bg-cream nav:sticky nav:top-0" ref={headerRef} onKeyDown={onKeyDown}>
+    <header className="bevel-below sticky top-0 z-30 bg-cream" ref={headerRef} onKeyDown={onKeyDown}>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 sm:gap-x-6">
         <Link className="flex items-center gap-2 py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-green hover:underline sm:gap-3" href="/">
           <Pig kind="pink" loading="eager" className="w-11 flex-none max-[22.5em]:hidden sm:w-14" /* hidden on the narrowest phones so the Menu button stays on the first row */ />
@@ -90,7 +112,7 @@ export function Header() {
           </span>
         </Link>
         <button
-          className="peer hidden min-h-11 cursor-pointer rounded-pill border-2 border-ink bg-cream px-3 py-2 font-sans text-base sm:px-[1.1rem] leading-[1.3] font-semibold text-ink js:max-nav:block"
+          className="peer hidden min-h-11 cursor-pointer rounded-pill border-2 border-ink bg-cream px-3 py-2 font-sans text-base sm:px-[1.1rem] leading-[1.3] font-semibold text-ink js:max-nav:flex js:max-nav:items-center js:max-nav:gap-2"
           type="button"
           aria-expanded={menuOpen}
           aria-controls="site-nav"
@@ -101,9 +123,13 @@ export function Header() {
           }}
         >
           Menu
+          <svg className="size-5 max-sm:hidden" /* hidden on phones so the header stays one row */ viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+            <path d={menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
+          </svg>
         </button>
         <nav
-          className="max-nav:w-full js:max-nav:peer-aria-[expanded=false]:hidden"
+          // Small screens: a panel from the header's bottom edge to the bottom of the screen (100% = the header's height), scrolling on its own; padding matches .wrap
+          className="max-nav:w-full js:max-nav:peer-aria-[expanded=false]:hidden js:max-nav:absolute js:max-nav:inset-x-0 js:max-nav:top-full js:max-nav:z-10 js:max-nav:h-[calc(100dvh-100%)] js:max-nav:overflow-y-auto js:max-nav:overscroll-contain js:max-nav:bg-cream js:max-nav:px-[clamp(1.25rem,2.5vw,3rem)]"
           id="site-nav"
           aria-label="Main"
           // Choosing a link closes everything right away, even for the current page or a slow page load
@@ -127,7 +153,7 @@ export function Header() {
                   >
                     {entry.label}
                   </button>
-                  <ul className="m-0 list-none p-0 *:mt-0 max-nav:pl-3 js:hidden js:peer-aria-expanded:block js:nav:absolute js:nav:top-full js:nav:left-0 js:nav:w-68 js:nav:overflow-hidden js:nav:rounded-card js:nav:rounded-tl-none js:nav:bg-blush js:nav:py-[0.4rem] js:nav:shadow-[0_12px_24px_-8px_rgb(43_29_26/0.25)]" id={entry.id}>
+                  <ul className="m-0 list-none p-0 *:mt-0 max-nav:my-2 max-nav:rounded-card max-nav:bg-blush max-nav:py-1 js:hidden js:peer-aria-expanded:block js:nav:absolute js:nav:top-full js:nav:left-0 js:nav:w-68 js:nav:overflow-hidden js:nav:rounded-card js:nav:rounded-tl-none js:nav:bg-blush js:nav:py-[0.4rem] js:nav:shadow-[0_12px_24px_-8px_rgb(43_29_26/0.25)]" id={entry.id}>
                     {entry.items.map((item) => (
                       <li key={item.href}>
                         <Link
@@ -148,7 +174,7 @@ export function Header() {
                 </li>
               ),
             )}
-            <li className="ml-3 max-nav:mt-5 max-nav:mb-2 max-nav:ml-0">
+            <li className="ml-3 max-nav:mt-6 max-nav:mb-4 max-nav:ml-0 max-nav:[&>a]:block max-nav:[&>a]:text-center">
               <a className="button" href={site.donateUrl}>
                 Donate
               </a>
