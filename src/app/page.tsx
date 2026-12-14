@@ -24,12 +24,12 @@ export default function HomePage() {
       )}
 
       <section className="section section-screen" id="welcome">
-        <div className="wrap">
+        <div className="wrap split">
           <div className="prose">
             <h2>Welcome to Oinking Acres</h2>
             <p>We are a 501(c)(3) nonprofit in Brownsburg, Indiana. We rescue as many farm animals as we can, teach people why rescue matters, and give every animal we take in a safe home for life.</p>
           </div>
-          <div className="gallery">
+          <div className="gallery gallery-mosaic">
             <Photo path="1692407862014-0LHAP4E468RSWW5ZI3CT" sizes={SIZES.third} width={1669} height={2500} alt="A white duck with an orange bill standing on grass" />
             <Photo path="1692407825233-REWQ824XQ4755816BR1V" sizes={SIZES.third} width={2500} height={1876} alt="A woolly white sheep facing the camera with its flock behind it" />
             <Photo path="1692407941989-6OI9HNG0ZRY0DMOM6B37" sizes={SIZES.third} width={2500} height={2500} alt="A cream-colored cow resting in tall grass under a blue sky" />
