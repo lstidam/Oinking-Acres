@@ -71,6 +71,30 @@ test('small screens hide the nav behind the Menu button', async ({ page }) => {
   await expect(nav).toBeVisible();
 });
 
+test('the small-screen menu covers the page, locks it, and Escape restores it', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/');
+  // Instant, so the page is settled before the menu opens (html is smooth-scrolling otherwise)
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+  const scrollBefore = await page.evaluate(() => window.scrollY);
+  expect(scrollBefore).toBeGreaterThan(0);
+  const menu = page.getByRole('button', { name: 'Menu' });
+  // Click by coordinates: a locator click first scrolls the sticky header into view, which resets the page to the top
+  const menuBox = await menu.boundingBox();
+  await page.mouse.click((menuBox?.x ?? 0) + (menuBox?.width ?? 0) / 2, (menuBox?.y ?? 0) + (menuBox?.height ?? 0) / 2);
+
+  // The panel reaches the bottom of the screen and the page behind can't be reached
+  const box = await page.locator('#site-nav').boundingBox();
+  expect(Math.round((box?.y ?? 0) + (box?.height ?? 0))).toBe(800);
+  await expect(page.locator('main')).toHaveJSProperty('inert', true);
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#site-nav')).toBeHidden();
+  await expect(menu).toBeFocused();
+  await expect(page.locator('main')).toHaveJSProperty('inert', false);
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('every submenu link is shown', async ({ page }) => {
