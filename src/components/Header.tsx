@@ -12,7 +12,7 @@ import { site } from '@/data/site';
 
 // Top-level nav entry; .nav-link is also the hook the outside-click handler looks for
 const navLink =
-  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline motion-safe:transition-colors motion-safe:duration-150 forced-colors:[&[aria-current]]:underline nav:rounded-pill nav:hover:bg-blush nav:aria-expanded:rounded-t-[1.375rem] nav:aria-expanded:rounded-b-none nav:aria-expanded:bg-blush! nav:[&[aria-current]]:bg-pig max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2 max-nav:hover:text-green max-nav:[&[aria-current]]:text-green';
+  'nav-link flex min-h-11 cursor-pointer items-center gap-[0.45rem] border-0 bg-transparent px-3 py-2 font-sans text-base leading-[1.3] font-semibold text-ink no-underline motion-safe:transition-colors motion-safe:duration-150 forced-colors:[&[aria-current]]:underline [&[aria-current]]:underline [&[aria-current]]:decoration-green [&[aria-current]]:decoration-3 [&[aria-current]]:underline-offset-[0.3em] nav:rounded-pill nav:hover:bg-blush nav:aria-expanded:rounded-t-[1.375rem] nav:aria-expanded:rounded-b-none nav:aria-expanded:bg-blush! nav:[&[aria-current]]:bg-pig max-nav:w-full max-nav:justify-between max-nav:border-b max-nav:border-rule max-nav:px-2 max-nav:hover:text-green max-nav:[&[aria-current]]:text-green';
 
 export function Header() {
   const pathname = usePathname();
