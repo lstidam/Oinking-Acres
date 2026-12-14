@@ -16,6 +16,31 @@ test('submenu opens with the keyboard and Escape returns focus', async ({ page }
   await expect(visit).toBeFocused();
 });
 
+test('submenu opens on hover, stays open in the submenu, and Escape dismisses it', async ({ page }) => {
+  await page.goto('/');
+  const visit = page.getByRole('button', { name: 'Visit' });
+  const submenu = page.locator('#menu-visit');
+
+  await visit.hover();
+  await expect(visit).toHaveAttribute('aria-expanded', 'true');
+  await submenu.getByRole('link', { name: 'Special Events' }).hover();
+  await expect(submenu).toBeVisible();
+
+  // A click on a hover-opened menu keeps it open
+  await visit.click();
+  await expect(submenu).toBeVisible();
+
+  await page.mouse.move(5, 500);
+  await expect(submenu).toBeHidden();
+
+  // Escape works even with focus outside the header (WCAG 1.4.13)
+  await visit.hover();
+  await expect(submenu).toBeVisible();
+  await page.locator('main').evaluate((el) => (el.tabIndex = -1, el.focus()));
+  await page.keyboard.press('Escape');
+  await expect(submenu).toBeHidden();
+});
+
 test('clicking a submenu link closes the submenu, even for the current page', async ({ page }) => {
   await page.goto('/visit/');
   const visit = page.getByRole('button', { name: 'Visit' });

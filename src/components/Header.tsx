@@ -1,6 +1,6 @@
 'use client';
 
-// Navigation bar: click-to-open submenus and a small-screen Menu button.
+// Navigation bar: submenus that open on click or hover, and a small-screen Menu button.
 // Uses the W3C "disclosure navigation" pattern, so Tab and Enter/Space work as usual,
 // and Escape closes whatever is open and returns focus to its button.
 import Link from 'next/link';
@@ -41,13 +41,33 @@ export function Header() {
       const keep = button?.getAttribute('aria-controls') ?? null;
       setOpenSubmenu((open) => (open === keep ? open : null));
     };
+    // Escape also dismisses a hover-opened submenu while focus is elsewhere (WCAG 1.4.13); inside the header onKeyDown handles it
+    const escapeOutside = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape' && !headerRef.current?.contains(document.activeElement)) setOpenSubmenu(null);
+    };
     document.addEventListener('focusin', closeIfOutside);
     document.addEventListener('click', closeIfOutside);
+    document.addEventListener('keydown', escapeOutside);
     return () => {
       document.removeEventListener('focusin', closeIfOutside);
       document.removeEventListener('click', closeIfOutside);
+      document.removeEventListener('keydown', escapeOutside);
     };
   }, []);
+
+  // Mouse users on the desktop bar also get open-on-hover
+  const closeTimer = useRef<number | undefined>(undefined);
+  const hoverBar = () => window.matchMedia('(hover: hover) and (min-width: 60em)').matches;
+  const hoverOpen = (id: string) => {
+    if (!hoverBar()) return;
+    window.clearTimeout(closeTimer.current);
+    setOpenSubmenu(id);
+  };
+  // Short delay so a pointer that slips off the edge doesn't snap the submenu shut (WCAG 1.4.13: hoverable)
+  const hoverClose = (id: string) => {
+    if (!hoverBar()) return;
+    closeTimer.current = window.setTimeout(() => setOpenSubmenu((open) => (open === id ? null : open)), 300);
+  };
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key !== 'Escape') return;
@@ -95,14 +115,15 @@ export function Header() {
           <ul className="m-0 flex list-none flex-wrap items-center gap-1 p-0 *:mt-0 max-nav:block max-nav:py-2">
             {nav.map((entry) =>
               isMenu(entry) ? (
-                <li className="nav-item relative" key={entry.id}>
+                <li className="nav-item relative" key={entry.id} onMouseEnter={() => hoverOpen(entry.id)} onMouseLeave={() => hoverClose(entry.id)}>
                   <button
                     className={`peer ${navLink} after:-mt-1 after:size-2 after:rotate-45 after:border-r-2 after:border-b-2 after:border-current after:content-[''] aria-expanded:after:mt-1 aria-expanded:after:rotate-[225deg]`}
                     type="button"
                     aria-expanded={openSubmenu === entry.id}
                     aria-controls={entry.id}
                     aria-current={entry.items.some((item) => isCurrent(item.href)) ? 'true' : undefined}
-                    onClick={() => setOpenSubmenu((open) => (open === entry.id ? null : entry.id))}
+                    // A mouse click on a submenu that hover already opened keeps it open instead of closing it
+                    onClick={(event) => setOpenSubmenu((open) => (open === entry.id && !(event.detail > 0 && hoverBar()) ? null : entry.id))}
                   >
                     {entry.label}
                   </button>
