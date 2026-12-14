@@ -105,7 +105,14 @@ export function Header() {
   return (
     <header className="bevel-below sticky top-0 z-30 bg-cream" ref={headerRef} onKeyDown={onKeyDown}>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 sm:gap-x-6">
-        <Link className="flex items-center gap-2 py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-green hover:underline sm:gap-3" href="/">
+        <Link className="flex items-center gap-2 py-[0.35rem] font-sans text-xl leading-[1.2] font-bold text-ink no-underline hover:text-green hover:underline sm:gap-3"
+          href="/"
+          // Closes the menu even when already on the home page (no page change to close it), and goes back to the top there
+          onClick={() => {
+            setMenuOpen(false);
+            setOpenSubmenu(null);
+            if (current === '/') window.scrollTo({ top: 0 });
+          }}>
           <Pig kind="pink" loading="eager" className="w-11 flex-none max-[22.5em]:hidden sm:w-14" /* hidden on the narrowest phones so the Menu button stays on the first row */ />
           <span>
             Oinking Acres <span className="block text-[0.8rem] font-medium text-mud sm:text-[0.85rem]">Farm Rescue &amp; Sanctuary</span>

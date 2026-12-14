@@ -95,6 +95,22 @@ test('the small-screen menu covers the page, locks it, and Escape restores it', 
   expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
 });
 
+test('the logo closes the small-screen menu and returns to the top, even on the home page', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
+  const menu = page.getByRole('button', { name: 'Menu' });
+  // Click by coordinates: a locator click first scrolls the sticky header into view, which resets the page to the top
+  const menuBox = await menu.boundingBox();
+  await page.mouse.click((menuBox?.x ?? 0) + (menuBox?.width ?? 0) / 2, (menuBox?.y ?? 0) + (menuBox?.height ?? 0) / 2);
+  await expect(page.locator('#site-nav')).toBeVisible();
+
+  await page.getByRole('link', { name: /Oinking Acres/ }).first().click();
+  await expect(page.locator('#site-nav')).toBeHidden();
+  await expect(page.locator('main')).toHaveJSProperty('inert', false);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('every submenu link is shown', async ({ page }) => {
