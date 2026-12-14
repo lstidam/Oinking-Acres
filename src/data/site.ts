@@ -8,7 +8,6 @@ export const site = {
   url: 'https://lstidam.github.io/Oinking-Acres/',
   officialUrl: 'https://oinkingacres.org/',
   donateUrl: 'https://www.indianapolisgives.org/organization/Oinkingacres',
-  patreonUrl: 'https://www.patreon.com/oinkingacres',
   /** Set to false when the farm reopens: hides the "closed for the season" notices on Home, Visit and Special Events */
   closedForSeason: true,
   officialEventsUrl: 'https://oinkingacres.org/special-events',
@@ -16,5 +15,6 @@ export const site = {
     instagram: { label: 'Instagram', href: 'https://www.instagram.com/oinkingacresfarm/' },
     facebook: { label: 'Facebook', href: 'https://www.facebook.com/oinkingacres' },
     youtube: { label: 'YouTube', href: 'https://www.youtube.com/channel/UCVf9fjFwZwexL7xDyph75fg' },
+    patreon: { label: 'Patreon', href: 'https://www.patreon.com/oinkingacres' },
   },
 } as const;

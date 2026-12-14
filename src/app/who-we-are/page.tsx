@@ -48,7 +48,7 @@ export default function WhoWeArePage() {
           <div className="prose">
             <h2>The pigs</h2>
             <p>Several of our pigs escaped slaughter, most by jumping from trucks at about three weeks old. We call them “the ones that got away.” A $25 monthly sponsorship through Patreon helps feed and care for them, and lets us say yes to the next one.</p>
-            <a className="button" href={site.patreonUrl}>Sponsor a pig on Patreon</a>
+            <a className="button" href={site.social.patreon.href}>Sponsor a pig on Patreon</a>
           </div>
           <ul className="cards">
             <li>
@@ -120,7 +120,7 @@ export default function WhoWeArePage() {
               <p>Call his name and Buster comes running across the pasture. He is closely bonded with Bessy.</p>
             </li>
           </ul>
-          <div className="button-row"><a className="button" href={site.patreonUrl}>Sponsor a cow on Patreon</a></div>
+          <div className="button-row"><a className="button" href={site.social.patreon.href}>Sponsor a cow on Patreon</a></div>
         </div>
       </section>
 

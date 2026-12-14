@@ -8,6 +8,7 @@
 import Link from 'next/link';
 import { Fragment, useSyncExternalStore, type ReactNode } from 'react';
 import { Photo } from '@/components/Photo';
+import { Pig } from '@/components/Pig';
 import { earlierEvents, events, type SiteEvent } from '@/data/events';
 import { site } from '@/data/site';
 
@@ -24,10 +25,17 @@ function EventArticle({ event, today }: { event: SiteEvent; today: string }) {
   const ended = isPast(event, today);
   return (
     <article className="event">
-      {event.poster ? <Photo {...event.poster} sizes="20rem" /> : <div></div>}
+      {event.poster ? (
+        <Photo {...event.poster} sizes="20rem" />
+      ) : (
+        // No poster yet: the farm's pig on a dark card, decorative only
+        <div className="flex aspect-[3/4] w-full max-w-80 items-center justify-center rounded-card bg-ink [.past-events_&]:max-w-40">
+          <Pig kind="pink" className="w-3/5!" />
+        </div>
+      )}
       <div>
         <h3>{event.title}</h3>
-        {event.ends === today && <p className="-mt-[0.2rem] mb-[0.9rem] inline-block rounded-2xl bg-rose-deep px-[0.7rem] py-[0.2rem] font-sans text-[0.95rem] font-semibold text-white">Last day: today</p>}
+        {event.ends === today && <p className="-mt-[0.2rem] mb-[0.9rem] inline-block rounded-pill bg-moss px-[0.7rem] py-[0.2rem] font-sans text-[0.95rem] font-semibold text-white">Last day: today</p>}
         <dl className="facts">
           {event.facts.map(([label, value]) => (
             <Fragment key={label}>

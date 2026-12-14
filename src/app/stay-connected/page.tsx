@@ -40,6 +40,13 @@ export default function StayConnectedPage() {
               </div>
               <a className="button inline-flex items-center justify-center gap-2" href={site.social.youtube.href}><SocialIcon network="youtube" />Watch on YouTube</a>
             </li>
+            <li>
+              <div>
+                <h3>Patreon</h3>
+                <p>Sponsor a resident every month</p>
+              </div>
+              <a className="button inline-flex items-center justify-center gap-2" href={site.social.patreon.href}><SocialIcon network="patreon" />Join on Patreon</a>
+            </li>
           </ul>
             </div>
             <Photo path="1621739342494-8DJFXJ2J2FKVFKWNLDV6" sizes={SIZES.half} width={1125} height={1447} alt="A black and white pig lying at the base of a tree" />

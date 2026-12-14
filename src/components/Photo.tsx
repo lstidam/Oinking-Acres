@@ -22,9 +22,10 @@ type Props = PhotoSource & {
   sizes: string;
   /** The page banner: load it eagerly and first. Banners also have a 1440px copy for full-width screens. */
   priority?: boolean;
+  className?: string;
 };
 
-export function Photo({ path, alt, width, height, sizes, priority = false }: Props) {
+export function Photo({ path, alt, width, height, sizes, priority = false, className }: Props) {
   const url = (w: number) => asset(`/images/photos/${path}-${w}.webp`);
   const widths = priority ? [480, 960, 1440] : [480, 960];
   return (
@@ -35,6 +36,7 @@ export function Photo({ path, alt, width, height, sizes, priority = false }: Pro
       width={width}
       height={height}
       alt={alt}
+      className={className}
       {...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
     />
   );
